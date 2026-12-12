@@ -618,6 +618,24 @@
   .form-actions .btn{min-height:56px;font-size:17px;padding:0 var(--s4)}
   .form-fineprint{font-size:14px;color:var(--ink-soft);margin:var(--s2) 0 0}
 
+  /* office location map */
+  .location-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);align-items:stretch}
+  @media (min-width:960px){ .location-grid{grid-template-columns:5fr 7fr;gap:var(--s6)} }
+  .location-info{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);
+  }
+  .location-info .loc-name{font-weight:800;font-size:19px;line-height:1.3;margin:0}
+  .location-info .loc-addr{margin:0;color:var(--ink-soft);font-size:15.5px}
+  .location-info .loc-coords{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink-soft);margin:0}
+  .location-info .btn{margin-top:auto;align-self:flex-start}
+  .map-frame{
+    border-radius:20px;overflow:hidden;border:1px solid var(--line);
+    background:var(--paper-2);line-height:0;
+  }
+  .map-frame iframe{width:100%;height:360px;border:0;display:block}
+  @media (max-width:640px){ .map-frame iframe{height:300px} .location-info .btn{align-self:stretch;justify-content:center} }
+
   /* footer */
   footer{background:var(--green-ink);color:#E9EDE0;padding:var(--s7) 0 var(--s5)}
   footer h2{color:#fff;font-size:clamp(28px,3.6vw,40px);margin-bottom:var(--s5)}
@@ -1085,6 +1103,29 @@
       </form>
     </div>
   </section>
+
+  <!-- OFFICE LOCATION / MAP -->
+  <section id="location" aria-labelledby="location-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 id="location-h" data-i18n="map_h">Office location</h2>
+        <p class="section-intro" data-i18n="map_intro">Our office is in Tada, Tinombo Selatan, Parigi Moutong, Central Sulawesi. Use the map to find us, or open it in Google Maps for directions.</p>
+      </div>
+      <div class="location-grid">
+        <div class="location-info">
+          <p class="loc-name">PT Riyadhul Asybaal International</p>
+          <p class="loc-addr"><a href="https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6" target="_blank" rel="noopener">Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375, Indonesia</a></p>
+          <p class="loc-coords">-0.0369141, 120.0604632</p>
+          <a class="btn btn-green" href="https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6" target="_blank" rel="noopener"><span data-i18n="map_open">Open in Google Maps</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.5s-7.5-6-7.5-11.3a7.5 7.5 0 1 1 15 0c0 5.2-7.5 11.3-7.5 11.3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.7" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=-0.0369141,120.0604632&amp;z=15&amp;output=embed" title="Map of the PT Riyadhul Asybaal International office in Tada, Parigi Moutong, Central Sulawesi" data-i18n-title="map_title" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- CONTACT / FOOTER -->
@@ -1360,6 +1401,7 @@
     foot_note:"Anda akan mendapat balasan lebih cepat jika pesan pertama Anda sudah mencakup hal-hal dasar. Beri tahu kami produk apa yang Anda butuhkan dan spesifikasinya, berapa volumenya, dan ke pelabuhan mana tujuannya.",
     foot_copy:"© 2026 PT Riyadhul Asybaal International, eksportir PKE, PKM dan PKS dari Indonesia. Hak cipta dilindungi.",
     wa_float:"WhatsApp Kami",
+    map_h:"Lokasi kantor", map_intro:"Kantor kami berada di Tada, Tinombo Selatan, Parigi Moutong, Sulawesi Tengah. Gunakan peta untuk menemukan kami, atau buka di Google Maps untuk petunjuk arah.", map_title:"Peta kantor PT Riyadhul Asybaal International di Tada, Parigi Moutong, Sulawesi Tengah", map_open:"Buka di Google Maps",
     v_product:"Produk", v_volume:"Volume (MT)", v_packaging:"Kemasan", v_port:"Pelabuhan tujuan", v_company:"Nama perusahaan", v_country:"Negara", v_contact:"Nama & kontak Anda",
     v_prefix:"Mohon lengkapi kolom yang wajib diisi: ", v_volnum:"Volume harus berupa angka lebih besar dari nol"
   },
@@ -1444,6 +1486,7 @@
     foot_note:"如果您的第一条消息已经涵盖基本信息，您会更快收到回复。请告诉我们您需要哪种产品和什么规格、数量多少，以及运往哪个港口。",
     foot_copy:"© 2026 PT Riyadhul Asybaal International，印度尼西亚 PKE、PKM 和 PKS 出口商。保留所有权利。",
     wa_float:"WhatsApp 联系我们",
+    map_h:"办公地点", map_intro:"我们的办公室位于中苏拉威西省 Parigi Moutong 县 Tinombo Selatan 区 Tada 村。使用地图查找我们的位置，或在 Google 地图中打开以获取路线。", map_title:"PT Riyadhul Asybaal International 办公室地图，位于中苏拉威西省 Parigi Moutong 县 Tada 村", map_open:"在 Google 地图中打开",
     v_product:"产品", v_volume:"数量（MT）", v_packaging:"包装", v_port:"目的港", v_company:"公司名称", v_country:"国家", v_contact:"您的姓名和联系方式",
     v_prefix:"请填写必填字段：", v_volnum:"数量必须是大于零的数字"
   },
@@ -1528,6 +1571,7 @@
     foot_note:"Bạn sẽ nhận được phản hồi nhanh hơn nếu tin nhắn đầu tiên của bạn đã bao gồm các thông tin cơ bản. Hãy cho chúng tôi biết bạn cần sản phẩm nào và quy cách gì, khối lượng bao nhiêu, và hàng đi đến cảng nào.",
     foot_copy:"© 2026 PT Riyadhul Asybaal International, nhà xuất khẩu PKE, PKM và PKS từ Indonesia. Bảo lưu mọi quyền.",
     wa_float:"Nhắn WhatsApp cho chúng tôi",
+    map_h:"Vị trí văn phòng", map_intro:"Văn phòng của chúng tôi ở Tada, Tinombo Selatan, Parigi Moutong, Trung Sulawesi. Sử dụng bản đồ để tìm chúng tôi, hoặc mở trong Google Maps để xem chỉ đường.", map_title:"Bản đồ văn phòng PT Riyadhul Asybaal International tại Tada, Parigi Moutong, Trung Sulawesi", map_open:"Mở trong Google Maps",
     v_product:"Sản phẩm", v_volume:"Khối lượng (MT)", v_packaging:"Đóng gói", v_port:"Cảng đến", v_company:"Tên công ty", v_country:"Quốc gia", v_contact:"Tên & liên hệ của bạn",
     v_prefix:"Vui lòng điền các trường bắt buộc: ", v_volnum:"Khối lượng phải là số lớn hơn không"
   },
@@ -1612,6 +1656,7 @@
     foot_note:"最初のメッセージに基本情報が含まれていると、より早く返信できます。必要な製品と仕様、数量、仕向港をお知らせください。",
     foot_copy:"© 2026 PT Riyadhul Asybaal International、インドネシアのPKE、PKM、PKS輸出業者。全著作権所有。",
     wa_float:"WhatsAppで連絡",
+    map_h:"事務所の所在地", map_intro:"当社の事務所は、中部スラウェシ州パリギ・ムトン県ティノンボ・セラタン郡タダ村にあります。地図で場所をご確認いただくか、Googleマップで開いてルートをご覧ください。", map_title:"PT Riyadhul Asybaal International事務所の地図（中部スラウェシ州パリギ・ムトン県タダ村）", map_open:"Googleマップで開く",
     v_product:"製品", v_volume:"数量（MT）", v_packaging:"梱包", v_port:"仕向港", v_company:"会社名", v_country:"国", v_contact:"お名前と連絡先",
     v_prefix:"必須項目を入力してください：", v_volnum:"数量は0より大きい数値で入力してください"
   },
@@ -1696,6 +1741,7 @@
     foot_note:"첫 메시지에 기본 정보가 포함되어 있으면 더 빠르게 답변받으실 수 있습니다. 필요한 제품과 사양, 물량, 도착항을 알려주세요.",
     foot_copy:"© 2026 PT Riyadhul Asybaal International, 인도네시아 PKE, PKM 및 PKS 수출업체. All rights reserved.",
     wa_float:"WhatsApp으로 문의",
+    map_h:"사무실 위치", map_intro:"당사 사무실은 중부 술라웨시주 파리기 무통군 티놈보 셀라탄면 타다 마을에 있습니다. 지도에서 위치를 확인하시거나 Google 지도에서 열어 길찾기를 이용하세요.", map_title:"PT Riyadhul Asybaal International 사무실 지도, 중부 술라웨시주 파리기 무통군 타다 마을", map_open:"Google 지도에서 열기",
     v_product:"제품", v_volume:"물량 (MT)", v_packaging:"포장", v_port:"도착항", v_company:"회사명", v_country:"국가", v_contact:"담당자 이름 및 연락처",
     v_prefix:"필수 항목을 입력해 주세요: ", v_volnum:"물량은 0보다 큰 숫자여야 합니다"
   }
@@ -1710,12 +1756,13 @@
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       items.push({ el: el, key: el.getAttribute(attr), kind: kind,
-        en: kind === "html" ? el.innerHTML : kind === "ph" ? el.getAttribute("placeholder") : el.textContent });
+        en: kind === "html" ? el.innerHTML : kind === "ph" ? el.getAttribute("placeholder") : kind === "title" ? el.getAttribute("title") : el.textContent });
     }
   }
   collect("[data-i18n]", "data-i18n", "text");
   collect("[data-i18n-html]", "data-i18n-html", "html");
   collect("[data-i18n-ph]", "data-i18n-ph", "ph");
+  collect("[data-i18n-title]", "data-i18n-title", "title");
   function apply(lang){
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
@@ -1723,6 +1770,7 @@
       if (lang !== "en" && TRANS[lang] && TRANS[lang][it.key] != null) val = TRANS[lang][it.key];
       if (it.kind === "html") it.el.innerHTML = val;
       else if (it.kind === "ph") it.el.setAttribute("placeholder", val);
+      else if (it.kind === "title") it.el.setAttribute("title", val);
       else it.el.textContent = val;
     }
   }

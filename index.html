@@ -15,6 +15,8 @@
 <link rel="alternate" hreflang="id" href="https://indonesianbiomass.com/?lang=id" />
 <link rel="alternate" hreflang="zh-CN" href="https://indonesianbiomass.com/?lang=zh" />
 <link rel="alternate" hreflang="vi" href="https://indonesianbiomass.com/?lang=vi" />
+<link rel="alternate" hreflang="ja" href="https://indonesianbiomass.com/?lang=ja" />
+<link rel="alternate" hreflang="ko" href="https://indonesianbiomass.com/?lang=ko" />
 <link rel="alternate" hreflang="x-default" href="https://indonesianbiomass.com/?lang=en" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Indonesian Biomass, PT Riyadhul Asybaal International" />
@@ -227,7 +229,7 @@
   nav.mainnav a:hover::after{transform:scaleX(1)}
   .btn{
     display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;
-    padding:0 var(--s3);min-height:48px;border:1px solid transparent;cursor:pointer;font-family:inherit;
+    padding:0 var(--s3);min-height:48px;border:1px solid transparent;cursor:pointer;font-family:inherit;border-radius:12px;
     transition:transform .18s ease,background-color .18s ease,color .18s ease;
   }
   .btn:hover{transform:translateY(-2px)}
@@ -247,21 +249,50 @@
     .brand{gap:12px;min-width:0}
     .brand img{width:36px;height:36px}
     .brand b{font-size:14px;line-height:1.3}
-    .topbar .btn{margin-left:auto;flex:none;white-space:nowrap;padding:0 var(--s2);min-height:44px;font-size:15px}
+    .topbar .btn{margin-left:8px;flex:none;white-space:nowrap;padding:0 var(--s2);min-height:44px;font-size:15px}
+    .brand{margin-right:auto}
   }
   @media (max-width:400px){ .brand b{font-size:13px} }
 
 
-  /* language switcher */
-  .lang-switch{display:flex;gap:2px;margin-left:var(--s2);border:1px solid var(--line);padding:2px;background:var(--card);flex:none}
-  .lang-switch button{font:inherit;font-size:12.5px;font-weight:700;padding:6px 9px;min-height:36px;background:transparent;border:none;cursor:pointer;color:var(--ink-soft);white-space:nowrap}
-  .lang-switch button.active{background:var(--green);color:#fff}
-  .lang-switch button:hover:not(.active){color:var(--ink)}
+  /* language switcher: compact pill + dropdown */
+  .lang-menu{position:relative;margin-left:var(--s2);flex:none}
+  .lang-current{
+    font:inherit;display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:700;line-height:1;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:7px 10px;min-height:36px;cursor:pointer;white-space:nowrap;
+  }
+  .lang-current:hover{border-color:var(--green)}
+  .lang-current .flag{font-size:16px;line-height:1}
+  .lang-current .chev{width:12px;height:12px;flex:none;opacity:.65;transition:transform .18s ease}
+  .lang-menu.open .lang-current .chev{transform:rotate(180deg)}
+  .lang-dropdown{
+    position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:196px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 16px 40px rgba(15,42,23,.18);padding:6px;display:none;border-radius:16px;
+  }
+  .lang-menu.open .lang-dropdown{display:block}
+  .lang-dropdown button{
+    font:inherit;display:flex;align-items:center;gap:10px;width:100%;
+    background:transparent;border:none;cursor:pointer;text-align:left;
+    font-size:14px;font-weight:600;color:var(--ink);
+    padding:9px 10px;min-height:42px;border-radius:9px;white-space:nowrap;
+  }
+  .lang-dropdown button .flag{font-size:18px;line-height:1;flex:none}
+  .lang-dropdown button .code{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em}
+  .lang-dropdown button:hover{background:var(--paper-2)}
+  .lang-dropdown button.active{background:var(--green);color:#fff}
+  .lang-dropdown button.active .code{color:rgba(255,255,255,.85)}
   html[lang="zh-CN"] body{font-family:"Libre Franklin","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+  html[lang="ja"] body{font-family:"Libre Franklin","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
+  html[lang="ko"] body{font-family:"Libre Franklin","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
   @media (max-width:820px){
-    .topbar-in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-    .lang-switch{order:3;width:100%;margin-left:0}
-    .lang-switch button{flex:1}
+    .lang-menu{margin-left:8px}
+    .lang-current{padding:6px 9px;min-height:34px;font-size:12.5px}
+  }
+  @media (max-width:400px){
+    .lang-current .code-label{display:none}
   }
   /* ---------- hero ---------- */
   .hero{position:relative;background:var(--green-ink);color:#fff;overflow:hidden}
@@ -363,7 +394,7 @@
   .director-links a:hover{border-bottom-color:var(--green)}
   .director-icon{
     flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid var(--line);background:var(--card);color:var(--green);
+    border:1px solid var(--line);background:var(--card);color:var(--green);border-radius:10px;
     transition:background-color .18s ease,border-color .18s ease,color .18s ease;
   }
   @media (prefers-color-scheme: dark){ .director-icon{color:#9CCBAA} }
@@ -476,7 +507,7 @@
   .inquiry-sec{background:var(--green-deep);color:#F4F1E6}
   .inquiry-sec h2{color:#fff}
   .inquiry-sec .section-intro{color:#D8DFCB}
-  form.inquiry{background:var(--paper);color:var(--ink);padding:var(--s5)}
+  form.inquiry{background:var(--paper);color:var(--ink);padding:var(--s5);border-radius:20px}
   @media (max-width:640px){ form.inquiry{padding:var(--s3) var(--s2)} }
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
   @media (max-width:760px){ .form-grid{grid-template-columns:1fr} }
@@ -489,17 +520,17 @@
   .hint{font-size:13.5px;color:var(--ink-soft);font-weight:400}
   input,select,textarea{
     font:inherit;font-size:16px;color:var(--ink);background:var(--card);
-    border:1px solid var(--line);padding:11px 12px;min-height:48px;width:100%;border-radius:0;
+    border:1px solid var(--line);padding:11px 12px;min-height:48px;width:100%;border-radius:10px;
     transition:border-color .18s ease;
   }
   input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px var(--focus)}
   textarea{min-height:96px;resize:vertical}
   input.invalid,select.invalid{border-color:var(--error);border-width:2px}
-  .spec-group{border:1px solid var(--line);padding:var(--s2);background:var(--paper-2)}
+  .spec-group{border:1px solid var(--line);padding:var(--s2);background:var(--paper-2);border-radius:14px}
   .spec-group legend{font-weight:800;font-size:15px;padding:0 8px}
   .spec-group .form-grid{gap:var(--s2)}
   .form-error{
-    display:none;border:1px solid var(--error);color:var(--error);background:var(--card);
+    display:none;border:1px solid var(--error);color:var(--error);background:var(--card);border-radius:12px;
     padding:14px 18px;font-weight:600;margin-bottom:var(--s3);
   }
   .form-error.show{display:block}
@@ -527,7 +558,7 @@
   .contact-row:last-child{border-bottom:1px solid var(--line-dark)}
   .contact-icon{
     flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid var(--line-dark);background:rgba(250,247,240,.05);color:#F1EBDD;
+    border:1px solid var(--line-dark);background:rgba(250,247,240,.05);color:#F1EBDD;border-radius:10px;
     transition:background-color .18s ease,border-color .18s ease,color .18s ease;
   }
   .contact-row:hover .contact-icon{background:var(--green);border-color:var(--green);color:#fff}
@@ -552,7 +583,7 @@
     bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;
     padding:0 20px;min-height:52px;display:inline-flex;align-items:center;gap:9px;
-    border:1px solid var(--green-ink);
+    border:1px solid var(--green-ink);border-radius:12px;
     transition:transform .18s ease,background-color .18s ease;
   }
   .wa-float:hover{transform:translateY(-2px);background:var(--green-deep)}
@@ -601,7 +632,20 @@
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Language / Bahasa / 语言 / Ngôn ngữ"><button type="button" data-lang-btn="en" class="active" aria-pressed="true">EN</button><button type="button" data-lang-btn="id" aria-pressed="false">ID</button><button type="button" data-lang-btn="zh" aria-pressed="false">中文</button><button type="button" data-lang-btn="vi" aria-pressed="false">Tiếng Việt</button></div>
+    <div class="lang-menu" id="langMenu">
+      <button type="button" class="lang-current" id="langCurrent" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <span class="flag" id="langFlag" aria-hidden="true">🇬🇧</span><span class="code-label" id="langCode">EN</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lang-dropdown" role="listbox" aria-label="Language">
+        <button type="button" role="option" data-lang-btn="en" class="active" aria-selected="true"><span class="flag" aria-hidden="true">🇬🇧</span>English<span class="code">EN</span></button>
+        <button type="button" role="option" data-lang-btn="id" aria-selected="false"><span class="flag" aria-hidden="true">🇮🇩</span>Bahasa Indonesia<span class="code">ID</span></button>
+        <button type="button" role="option" data-lang-btn="zh" aria-selected="false"><span class="flag" aria-hidden="true">🇨🇳</span>中文<span class="code">ZH</span></button>
+        <button type="button" role="option" data-lang-btn="vi" aria-selected="false"><span class="flag" aria-hidden="true">🇻🇳</span>Tiếng Việt<span class="code">VI</span></button>
+        <button type="button" role="option" data-lang-btn="ja" aria-selected="false"><span class="flag" aria-hidden="true">🇯🇵</span>日本語<span class="code">JA</span></button>
+        <button type="button" role="option" data-lang-btn="ko" aria-selected="false"><span class="flag" aria-hidden="true">🇰🇷</span>한국어<span class="code">KO</span></button>
+      </div>
+    </div>
     <a class="btn btn-green" href="#inquiry"><span data-i18n="cta_send">Send Inquiry</span></a>
   </div>
 </header>
@@ -1363,11 +1407,179 @@
     wa_float:"Nhắn WhatsApp cho chúng tôi",
     v_product:"Sản phẩm", v_volume:"Khối lượng (MT)", v_packaging:"Đóng gói", v_port:"Cảng đến", v_company:"Tên công ty", v_country:"Quốc gia", v_contact:"Tên & liên hệ của bạn",
     v_prefix:"Vui lòng điền các trường bắt buộc: ", v_volnum:"Khối lượng phải là số lớn hơn không"
+  },
+  ja: {
+    nav_about:"会社概要", nav_products:"製品", nav_shipment:"輸送", nav_faq:"よくある質問", nav_contact:"お問い合わせ", cta_send:"お問い合わせを送る",
+    hero_kicker:"PT Riyadhul Asybaal International、インドネシア",
+    hero_h1:"インドネシア産パームバイオマスを、ご指定の仕様で輸出します。",
+    hero_lede:"インドネシアから、飼料用および燃料用のパーム核製品を供給します。パーム核エクスペラーとパーム核ミールは飼料バイヤー向け、パーム核シェルはエネルギーバイヤー向けです。",
+    hero_see:"製品を見る", fact_products:"PKE、PKM、PKS", fact_container:"コンテナ＋バルク船", fact_terms:"FOB / CFR 条件", fact_origin:"原産地：インドネシア",
+    about_h:"インドネシアのパームバイオマス輸出業者",
+    about_p1:"<strong>PT Riyadhul Asybaal International</strong> は、海外バイヤーにパームバイオマス製品を供給するインドネシアの輸出会社です。業務の中心はパーム核製品です。PKEとPKMは飼料原料として、PKSはバイオマスエネルギー用燃料として販売しています。",
+    about_p2:"インドネシアは世界最大級のパーム油生産国の一つであり、そのパーム核圧搾産業はこれらの副産物を安定して生み出しています。お問い合わせの多くは飼料工場からです。畜産生産者やバイオマス発電所も購入しており、多くはトレーダーを通じています。海外から調達される場合、当社と直接お取引いただきます。まずはお客様の仕様から確認します。数値が明確になってから価格を協議し、その後、貨物の輸送方法を決めます。",
+    about_p3:"すべてのお問い合わせは、お客様ご自身の仕様に基づいて回答します。当サイトでは固定価格を公開していません。価格は対象ロットによって異なり、数量も影響します。仕向港によって運賃の状況も変わるため、根拠のない数字を出すよりも、詳細を確認することを優先しています。",
+    ledger_legal:"正式名称", ledger_director:"ディレクター", ledger_products:"製品", ledger_address:"住所",
+    ledger_director_val:"Ibnu Harianto、創業者兼ディレクター", ledger_products_val:"PKE、PKM、PKS",
+    director_role:"ディレクター＆創業者", director_org:"創業者兼ディレクター、PT Riyadhul Asybaal International",
+    director_bio:"Ibnu Hariantoは会社を創業し、日々の経営を担っています。バイヤーの皆様とは彼が直接対応します。会話は通常、必要な仕様から始まります。それが固まれば、価格について協議し、輸送の進め方を合意します。",
+    origin_line:"すべての出荷は、インドネシアのパーム産地から始まります。",
+    products_h:"インドネシア産のPKE、PKM、PKS",
+    products_intro:"各製品は、お送りいただいた仕様に基づいてお見積もりします。下のフォームで必要な数値をご記入ください。まず供給可能かどうかを確認し、その後にのみ価格を提示します。",
+    feed_code:"HS 230660、飼料原料", pks_code:"HS 140490、バイオマス燃料",
+    pke_def:"パーム核エクスペラーは、パーム核油を機械的に圧搾した後に残る固形残渣です。",
+    pke_uses:"飼料工場ではPKEを反芻動物の飼料に使用し、エネルギーとタンパク質を供給します。酪農・肉牛事業者も使用します。エクスペラー圧搾は溶剤抽出よりも油分を多く残すため、脂肪含有率はロットごとに異なります。そのためバイヤーは、タンパク質と併せて必要な脂肪水準を指定します。",
+    feed_spec:"お問い合わせの際は、<b>脂肪 %</b>、<b>タンパク質 %</b>、<b>水分の上限</b>をご記入ください",
+    pke_btn:"PKEの見積もりを依頼する",
+    pkm_def:"パーム核ミールは、油を抽出した後のパーム核を粉砕した残渣で、一般的に溶剤抽出で生産されます。",
+    pkm_uses:"PKMは家畜の飼料に使用されます。水産飼料メーカーや配合飼料メーカーも使用します。溶剤抽出はエクスペラー圧搾よりも多くの油を取り除くため、同じ核から作られたPKEよりも脂肪が少なく、質感も細かくなります。",
+    pkm_btn:"PKMの見積もりを依頼する",
+    pks_def:"パーム核シェルは、パーム果実からパーム核を分離した後に残る硬い殻の破片です。",
+    pks_uses:"ボイラーではPKSを固形燃料として燃焼させます。発電所ではより大規模に使用されます。活性炭の原料としても購入され、一部は木炭生産にも使われます。燃焼用の場合、ボイラーが許容できる水分をお知らせください。灰分も重要です。",
+    pks_spec:"お問い合わせの際は、<b>水分 %</b>と<b>灰分 %</b>、および適用される<b>サイズや異物の上限</b>をご記入ください",
+    pks_btn:"PKSの見積もりを依頼する",
+    statement:"価格表はありません。<span class=\"accent\">すべての見積もりは、お客様の仕様に基づいて作成します。</span>",
+    ship_h:"コンテナまたはバルク船",
+    ship_intro:"貨物はコンテナまたはバルク船で輸送します。どちらの方法が適しているかは、数量と仕向地によって異なります。お問い合わせに仕向港と数量をご記入ください。適した方法でお見積もりします。",
+    shipc_h:"コンテナ輸送",
+    shipc_p:"貨物は海運コンテナに入れ、インドネシアの積出港から仕向港まで輸送します。初回注文で通常使われる方法です。定期的なコンテナ数量でも利用されます。",
+    shipc_li1:"コンテナ内バルク積み、または袋詰め貨物", shipc_li2:"少量および初回数量に適しています", shipc_li3:"合意に基づくFOBまたはCFR条件",
+    shipb_h:"バルク船輸送",
+    shipb_p:"大口数量は船倉にバラ積みで輸送します。PKSを大量に購入するエネルギーバイヤーはこの方法を選ぶことが多く、飼料バイヤーも単一のPKE出荷が十分に大きい場合に同様に選びます。",
+    shipb_li1:"船倉内バラ積み貨物", shipb_li2:"大口の単一出荷に適しています", shipb_li3:"積出港とスケジュールは注文ごとに確認",
+    ship_note:"<b>ご注意：</b>輸送できる内容は、お客様の仕様と数量によって異なります。関係する港や合意する条件も重要です。輸送方法と梱包は見積もりの中で書面にて確認します。本ページの内容はいずれも継続的なオファーではありません。",
+    process_h:"お問い合わせから見積もりまで",
+    process_intro:"完全なお問い合わせほど、より早く正確な回答が得られます。下のフォームでは、見積もりに必要なすべての項目をお伺いします。",
+    s1h:"お問い合わせを送る", s1p:"可能であればこのページのフォームをご利用ください。製品と必要な仕様、数量、仕向地をご記入ください。WhatsAppやメールでも可能です。",
+    s2h:"仕様の確認", s2p:"ご希望の数値を供給可能な内容と照合し、不明点があれば質問をお送りします。",
+    s3h:"見積もり", s3p:"合意した仕様、数量、輸送方法、条件に基づく書面の見積もりをお送りします。この確認の前に価格を提示することはありません。",
+    s4h:"合意と出荷", s4p:"条件を売買書類で確定した後、合意した方法とスケジュールで貨物を準備し出荷します。",
+    faq_h:"よくある質問",
+    faq_intro:"飼料・バイオマスバイヤーがお問い合わせ前に寄せる質問への直接的な回答です。",
+    q1:"パーム核エクスペラー（PKE）とは何ですか？",
+    a1:"パーム核エクスペラー（PKE）は、パーム核油を機械的に圧搾した後に残る固形残渣です。茶色の粒状の飼料原料で、主に反芻家畜や配合飼料に使用されます。インドネシア産PKEはHSコード230660で取引されます。",
+    q2:"PKEとPKMの違いは何ですか？",
+    a2:"PKEとPKMは同じ原料、パーム核から作られます。PKEは機械的エクスペラー圧搾で生産され、粕の中により多くの残油（脂肪）が残ります。PKMは一般的に溶剤抽出で生産され、より多くの油が除去されるため、通常は脂肪が少なく質感が細かくなります。どちらもHSコード230660で取引されます。",
+    q3:"パーム核シェル（PKS）は何に使われますか？",
+    a3:"パーム核シェル（PKS）はパーム核の硬い殻です。産業用ボイラーやバイオマス発電所の固形バイオマス燃料として、また活性炭や木炭生産の原料として使用されます。",
+    q4:"どのような梱包オプションがありますか？",
+    a4:"出荷は、コンテナ内バルク、コンテナ内袋詰め、または船倉バルク貨物として手配できます。利用可能な方法は製品、数量、積出港、仕向地によって異なり、見積もりで確認します。",
+    q5:"価格見積もりはどのように取得できますか？",
+    a5:"製品と必要な仕様を明記してお問い合わせください。PKEまたはPKMの場合は脂肪とタンパク質、PKSの場合は水分と灰分をご記入ください。数量（メートルトン）、ご希望の梱包、仕向港も加えてください。ご希望のインコタームズや支払条件があれば、それもご記入ください。それらの詳細に基づいて見積もりを返信します。適正価格は仕様や出荷自体によって変わるため、ここでは価格を公開していません。",
+    q6:"パーム核エクスペラーのHSコードは何ですか？",
+    a6:"パーム核エクスペラーとパーム核ミールはHSコード230660に分類され、パームナッツまたはパーム核の油粕その他の固形残渣を対象としています。",
+    q7:"パーム核シェルのHSコードは何ですか？",
+    a7:"パーム核シェルはHSコード140490に分類されます。インドネシアの国内細分は1404.90.91です。末尾の数字は国によって異なる場合があるため、バイヤーは仕向国で適用される国内細分をご確認ください。",
+    inq_h:"お問い合わせを送る",
+    inq_intro:"必要な内容をご記入の上、送信方法をお選びください。フォームが英語でお問い合わせ文を作成し、WhatsAppまたはメールアプリで当社宛に開きます。ここで入力した内容が当サイトに保存されることはありません。",
+    lbl_product:"製品", lbl_volume:"数量（MT）", hint_volume:"この数量が1出荷あたりか月あたりかをお知らせください。",
+    legend_feed:"必要な仕様：飼料製品", lbl_fat:"最低脂肪（%）", lbl_protein:"最低タンパク質（%）",
+    legend_pks:"必要な仕様：PKS", lbl_moisture:"最大水分（%）", lbl_ash:"最大灰分（%）",
+    lbl_packaging:"梱包", lbl_port:"仕向港", lbl_incoterms:"インコタームズ", lbl_payment:"支払条件",
+    lbl_target:"目標価格（USD/MT、任意）", lbl_company:"会社名", lbl_country:"国", lbl_contact:"お名前と連絡先", lbl_notes:"備考",
+    ph_volume:"例：1000", ph_fat:"例：9", ph_protein:"例：12", ph_moisture:"例：15", ph_ash:"例：3",
+    ph_port:"例：中国・天津", ph_payment:"例：100% L/C at sight", ph_target:"例：CFR 170", ph_contact:"氏名、メールまたはWhatsApp番号",
+    ph_notes:"出荷スケジュール、必要な書類（COA、MSDS）、その他お伝えしたい事項。",
+    opt_select_product:"製品を選択", opt_select_pack:"梱包を選択", opt_select:"選択",
+    opt_bulk_container:"コンテナ内バルク", opt_bagged:"コンテナ内袋詰め", opt_bulk_vessel:"バルク船", opt_tba:"後日連絡",
+    btn_wa:"WhatsAppで送る", btn_mail:"メールで送る",
+    fineprint:"* の付いた項目は必須です。送信すると、お問い合わせ文が用意された状態でWhatsAppまたはメールアプリが開きます。内容をご確認の上、送信してください。",
+    foot_h:"ご要望についてご相談ください", foot_company_h:"会社",
+    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />ディレクター：Ibnu Harianto<br />Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia",
+    foot_contact_h:"直接連絡先", lbl_website:"ウェブサイト",
+    foot_note:"最初のメッセージに基本情報が含まれていると、より早く返信できます。必要な製品と仕様、数量、仕向港をお知らせください。",
+    foot_copy:"© 2026 PT Riyadhul Asybaal International、インドネシアのPKE、PKM、PKS輸出業者。全著作権所有。",
+    wa_float:"WhatsAppで連絡",
+    v_product:"製品", v_volume:"数量（MT）", v_packaging:"梱包", v_port:"仕向港", v_company:"会社名", v_country:"国", v_contact:"お名前と連絡先",
+    v_prefix:"必須項目を入力してください：", v_volnum:"数量は0より大きい数値で入力してください"
+  },
+  ko: {
+    nav_about:"회사 소개", nav_products:"제품", nav_shipment:"운송", nav_faq:"자주 묻는 질문", nav_contact:"연락처", cta_send:"문의 보내기",
+    hero_kicker:"PT Riyadhul Asybaal International, 인도네시아",
+    hero_h1:"인도네시아산 팜 바이오매스를 귀사의 사양에 맞춰 수출합니다.",
+    hero_lede:"인도네시아에서 사료용 및 연료용 팜커널 제품을 공급합니다. 팜커널 익스펠러와 팜커널 밀은 사료 바이어에게, 팜커널 쉘은 에너지 바이어에게 공급됩니다.",
+    hero_see:"제품 보기", fact_products:"PKE, PKM 및 PKS", fact_container:"컨테이너 + 벌크선", fact_terms:"FOB / CFR 조건", fact_origin:"원산지: 인도네시아",
+    about_h:"인도네시아 팜 바이오매스 수출업체",
+    about_p1:"<strong>PT Riyadhul Asybaal International</strong>은 해외 바이어에게 팜 바이오매스 제품을 공급하는 인도네시아 수출 회사입니다. 업무의 중심은 팜커널 제품입니다. PKE와 PKM은 사료 원료로, PKS는 바이오매스 에너지 연료로 판매됩니다.",
+    about_p2:"인도네시아는 세계 최대 팜유 생산국 중 하나이며, 팜커널 압착 산업은 이러한 부산물을 꾸준히 생산합니다. 대부분의 문의는 사료 공장에서 옵니다. 축산 생산자와 바이오매스 발전소도 구매하며, 대개 트레이더를 통해 구매합니다. 해외에서 소싱하시면 당사와 직접 거래하시게 됩니다. 먼저 귀사의 사양부터 확인합니다. 수치가 명확해진 뒤 가격을 논의하고, 그 다음 화물 운송 방식을 정합니다.",
+    about_p3:"모든 문의는 귀사 자체 사양에 근거해 답변드립니다. 이 웹사이트에는 고정 가격을 게시하지 않습니다. 가격은 해당 로트에 따라 달라지고 물량도 영향을 미칩니다. 도착항에 따라 운임 상황이 달라지므로, 성립하지 않는 숫자를 게시하기보다 세부 사항을 확인하는 것을 선호합니다.",
+    ledger_legal:"법인명", ledger_director:"이사", ledger_products:"제품", ledger_address:"주소",
+    ledger_director_val:"Ibnu Harianto, 창립자 겸 이사", ledger_products_val:"PKE, PKM 및 PKS",
+    director_role:"이사 겸 창립자", director_org:"창립자 겸 이사, PT Riyadhul Asybaal International",
+    director_bio:"Ibnu Harianto는 회사를 창립하고 일상 경영을 이끌고 있습니다. 바이어는 그와 직접 소통합니다. 대화는 보통 필요한 사양에서 시작합니다. 사양이 확정되면 가격을 논의하고 선적 처리 방식을 합의합니다.",
+    origin_line:"모든 선적은 인도네시아의 팜 재배 지역에서 시작됩니다.",
+    products_h:"인도네시아산 PKE, PKM, PKS",
+    products_intro:"각 제품은 보내주신 사양에 근거해 견적합니다. 아래 양식에 필요한 수치를 알려주세요. 먼저 공급 가능 여부를 확인한 뒤에야 가격을 제시합니다.",
+    feed_code:"HS 230660, 사료 원료", pks_code:"HS 140490, 바이오매스 연료",
+    pke_def:"팜커널 익스펠러는 팜커널 오일을 기계적으로 압착한 뒤 남는 고형 잔사입니다.",
+    pke_uses:"사료 공장은 반추동물 배합사료에 PKE를 사용하며, 에너지와 단백질을 제공합니다. 낙농 및 육우 사업장도 사용합니다. 익스펠러 압착은 용매 추출보다 박에 더 많은 오일을 남기므로 지방 함량은 로트마다 다릅니다. 따라서 바이어는 단백질과 함께 필요한 지방 수준을 명시합니다.",
+    feed_spec:"문의 시 <b>지방 %</b>, <b>단백질 %</b> 및 <b>수분 한도</b>를 기재해 주세요",
+    pke_btn:"PKE 견적 요청하기",
+    pkm_def:"팜커널 밀은 오일 추출 후 남은 팜커널을 분쇄한 잔사로, 일반적으로 용매 추출로 생산됩니다.",
+    pkm_uses:"PKM은 가축 배합사료에 사용됩니다. 수산사료 제조사와 배합사료 생산자도 사용합니다. 용매 추출은 익스펠러 압착보다 더 많은 오일을 제거합니다. 그 결과 보통 같은 커널로 만든 PKE보다 지방이 적고 질감이 더 곱습니다.",
+    pkm_btn:"PKM 견적 요청하기",
+    pks_def:"팜커널 쉘은 팜 열매에서 팜커널을 분리한 뒤 남는 단단한 껍질 조각입니다.",
+    pks_uses:"보일러는 PKS를 고형 연료로 연소합니다. 발전소는 더 큰 규모로 사용합니다. 활성탄 원료로도 구매되며, 일부는 숯 생산에 사용됩니다. 연소용이라면 보일러가 허용할 수 있는 수분을 알려주세요. 회분도 중요합니다.",
+    pks_spec:"문의 시 <b>수분 %</b>와 <b>회분 %</b>, 그리고 적용하시는 <b>크기 또는 이물질 한도</b>를 기재해 주세요",
+    pks_btn:"PKS 견적 요청하기",
+    statement:"가격표는 없습니다. <span class=\"accent\">모든 견적은 귀사의 사양을 기준으로 작성됩니다.</span>",
+    ship_h:"컨테이너 또는 벌크선",
+    ship_intro:"화물은 컨테이너 또는 벌크선으로 운송합니다. 어떤 방식이 적합한지는 물량과 목적지에 따라 다릅니다. 문의에 도착항과 물량을 기재해 주세요. 적합한 방식으로 견적하겠습니다.",
+    shipc_h:"컨테이너 운송",
+    shipc_p:"화물은 해상 컨테이너에 실려 인도네시아 선적항에서 귀사의 도착항까지 운송됩니다. 첫 주문에 일반적인 방식이며, 정기적인 컨테이너 물량도 이 방식을 사용합니다.",
+    shipc_li1:"컨테이너 내 벌크 적재 또는 백 포장 화물", shipc_li2:"소량 및 첫 주문 물량에 적합", shipc_li3:"합의된 FOB 또는 CFR 조건",
+    shipb_h:"벌크선 운송",
+    shipb_p:"대량은 선박 화물창에 벌크로 운송합니다. PKS를 대량으로 구매하는 에너지 바이어가 이 방식을 자주 선택합니다. 사료 바이어도 단일 PKE 선적이 충분히 클 때 같은 방식을 선택합니다.",
+    shipb_li1:"선박 화물창 내 벌크 화물", shipb_li2:"대량 단일 선적에 적합", shipb_li3:"선적항 및 일정은 주문별로 확인",
+    ship_note:"<b>참고:</b> 운송 가능 여부는 귀사의 사양과 물량에 따라 다릅니다. 관련 항구와 합의하는 조건도 중요합니다. 운송 방식과 포장은 견적서에 서면으로 확인합니다. 이 페이지의 어떤 내용도 상시 오퍼가 아닙니다.",
+    process_h:"문의부터 견적까지",
+    process_intro:"완전한 문의일수록 더 빠르고 정확한 답변을 받습니다. 아래 양식은 견적에 필요한 모든 정보를 묻습니다.",
+    s1h:"문의 보내기", s1p:"가능하면 이 페이지의 양식을 이용해 주세요. 제품과 필요한 사양, 물량, 목적지를 포함해 주세요. WhatsApp도 가능하고 이메일도 가능합니다.",
+    s2h:"사양 확인", s2p:"요청하신 수치를 공급 가능한 내용과 대조하고, 불명확한 부분이 있으면 질문을 드립니다.",
+    s3h:"견적", s3p:"합의된 사양, 물량, 운송 방식 및 조건에 대한 서면 견적을 받으시게 됩니다. 이 확인 전에는 어떤 가격도 제시하지 않습니다.",
+    s4h:"합의 및 선적", s4p:"조건이 판매 서류에 확정된 뒤, 합의된 방식과 일정에 따라 화물을 준비하고 선적합니다.",
+    faq_h:"자주 묻는 질문",
+    faq_intro:"사료 및 바이오매스 바이어가 문의를 보내기 전에 묻는 질문에 대한 직접적인 답변입니다.",
+    q1:"팜커널 익스펠러(PKE)란 무엇인가요?",
+    a1:"팜커널 익스펠러(PKE)는 팜커널 오일을 기계적으로 압착한 뒤 남는 고형 잔사입니다. 갈색의 과립형 사료 원료로 주로 반추 가축과 배합사료에 사용됩니다. 인도네시아산 PKE는 HS 코드 230660으로 거래됩니다.",
+    q2:"PKE와 PKM의 차이는 무엇인가요?",
+    a2:"PKE와 PKM은 같은 원료인 팜커널에서 나옵니다. PKE는 기계식 익스펠러 압착으로 생산되어 박에 더 많은 잔류 오일(지방)이 남습니다. PKM은 일반적으로 용매 추출로 생산되어 더 많은 오일이 제거되므로 보통 지방이 더 적고 질감이 더 곱습니다. 둘 다 HS 코드 230660으로 거래됩니다.",
+    q3:"팜커널 쉘(PKS)은 무엇에 사용되나요?",
+    a3:"팜커널 쉘(PKS)은 팜커널의 단단한 껍질입니다. 산업용 보일러와 바이오매스 발전소의 고형 바이오매스 연료로, 그리고 활성탄 및 숯 생산 원료로 사용됩니다.",
+    q4:"어떤 포장 옵션이 있나요?",
+    a4:"선적은 컨테이너 내 벌크, 컨테이너 내 백 포장, 또는 선박 화물창 벌크 화물로 준비할 수 있습니다. 가능한 옵션은 제품, 물량, 선적항 및 목적지에 따라 다르며 견적에서 확인합니다.",
+    q5:"가격 견적은 어떻게 받나요?",
+    a5:"제품과 필요한 사양을 명시해 문의를 보내주세요. PKE 또는 PKM은 지방과 단백질, PKS는 대신 수분과 회분을 기재해 주세요. 미터톤 단위 물량과 원하는 포장 방식, 도착항을 더해 주세요. 선호하는 인코텀즈나 결제 조건이 있으면 함께 기재해 주세요. 해당 세부 정보를 바탕으로 견적을 회신합니다. 적정 가격은 사양과 선적 자체에 따라 달라지므로 이곳에 가격을 게시하지 않습니다.",
+    q6:"팜커널 익스펠러의 HS 코드는 무엇인가요?",
+    a6:"팜커널 익스펠러와 팜커널 밀은 HS 코드 230660으로 분류되며, 팜 너트 또는 팜커널의 오일케이크 및 기타 고형 잔사를 포함합니다.",
+    q7:"팜커널 쉘의 HS 코드는 무엇인가요?",
+    a7:"팜커널 쉘은 HS 코드 140490으로 분류됩니다. 인도네시아의 국가 세번은 1404.90.91입니다. 마지막 숫자는 국가마다 다를 수 있으므로 바이어는 도착국에 적용되는 국가 세번을 확인해야 합니다.",
+    inq_h:"문의 보내기",
+    inq_intro:"필요한 내용을 입력한 뒤 전송 방법을 선택하세요. 양식이 영어로 문의 내용을 작성해 WhatsApp 또는 이메일 앱에서 당사 앞으로 열어드립니다. 여기에 입력한 내용은 이 웹사이트에 저장되지 않습니다.",
+    lbl_product:"제품", lbl_volume:"물량 (MT)", hint_volume:"이 물량이 선적당인지 월당인지 알려주세요.",
+    legend_feed:"요청 사양: 사료 제품", lbl_fat:"최소 지방 (%)", lbl_protein:"최소 단백질 (%)",
+    legend_pks:"요청 사양: PKS", lbl_moisture:"최대 수분 (%)", lbl_ash:"최대 회분 (%)",
+    lbl_packaging:"포장", lbl_port:"도착항", lbl_incoterms:"인코텀즈", lbl_payment:"결제 조건",
+    lbl_target:"목표 가격 (USD/MT, 선택)", lbl_company:"회사명", lbl_country:"국가", lbl_contact:"담당자 이름 및 연락처", lbl_notes:"비고",
+    ph_volume:"예: 1000", ph_fat:"예: 9", ph_protein:"예: 12", ph_moisture:"예: 15", ph_ash:"예: 3",
+    ph_port:"예: 중국 톈진", ph_payment:"예: 100% L/C at sight", ph_target:"예: CFR 170", ph_contact:"이름, 이메일 또는 WhatsApp 번호",
+    ph_notes:"선적 일정, 필요한 서류(COA, MSDS) 또는 당사가 알아야 할 기타 사항.",
+    opt_select_product:"제품 선택", opt_select_pack:"포장 선택", opt_select:"선택",
+    opt_bulk_container:"컨테이너 벌크", opt_bagged:"컨테이너 백 포장", opt_bulk_vessel:"벌크선", opt_tba:"추후 통보",
+    btn_wa:"WhatsApp으로 보내기", btn_mail:"이메일로 보내기",
+    fineprint:"* 표시된 항목은 필수입니다. 전송하면 문의 내용이 준비된 상태로 WhatsApp 또는 이메일 앱이 열립니다. 내용을 확인한 뒤 전송을 눌러주세요.",
+    foot_h:"요구 사항을 상담하세요", foot_company_h:"회사",
+    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />이사: Ibnu Harianto<br />Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia",
+    foot_contact_h:"직접 연락처", lbl_website:"웹사이트",
+    foot_note:"첫 메시지에 기본 정보가 포함되어 있으면 더 빠르게 답변받으실 수 있습니다. 필요한 제품과 사양, 물량, 도착항을 알려주세요.",
+    foot_copy:"© 2026 PT Riyadhul Asybaal International, 인도네시아 PKE, PKM 및 PKS 수출업체. All rights reserved.",
+    wa_float:"WhatsApp으로 문의",
+    v_product:"제품", v_volume:"물량 (MT)", v_packaging:"포장", v_port:"도착항", v_company:"회사명", v_country:"국가", v_contact:"담당자 이름 및 연락처",
+    v_prefix:"필수 항목을 입력해 주세요: ", v_volnum:"물량은 0보다 큰 숫자여야 합니다"
   }
   };
   var EN_V = { v_product:"Product", v_volume:"Volume (MT)", v_packaging:"Packaging", v_port:"Destination port", v_company:"Company name", v_country:"Country", v_contact:"Your name & contact", v_prefix:"Please complete the required fields: ", v_volnum:"Volume must be a number greater than zero" };
-  var HTML_LANG = { en:"en", id:"id", zh:"zh-CN", vi:"vi" };
-  var LANGS = ["en","id","zh","vi"];
+  var HTML_LANG = { en:"en", id:"id", zh:"zh-CN", vi:"vi", ja:"ja", ko:"ko" };
+  var LANGS = ["en","id","zh","vi","ja","ko"];
   var cur = "en";
   var items = [];
   function collect(sel, attr, kind){
@@ -1404,8 +1616,14 @@
     for (var i = 0; i < btns.length; i++) {
       var on = btns[i].getAttribute("data-lang-btn") === lang;
       btns[i].classList.toggle("active", on);
-      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
     }
+    var FLAGS = { en:"\uD83C\uDDEC\uD83C\uDDE7", id:"\uD83C\uDDEE\uD83C\uDDE9", zh:"\uD83C\uDDE8\uD83C\uDDF3", vi:"\uD83C\uDDFB\uD83C\uDDF3", ja:"\uD83C\uDDEF\uD83C\uDDF5", ko:"\uD83C\uDDF0\uD83C\uDDF7" };
+    var CODES = { en:"EN", id:"ID", zh:"ZH", vi:"VI", ja:"JA", ko:"KO" };
+    var flagEl = document.getElementById("langFlag");
+    var codeEl = document.getElementById("langCode");
+    if (flagEl) flagEl.textContent = FLAGS[lang] || "";
+    if (codeEl) codeEl.textContent = CODES[lang] || lang.toUpperCase();
     if (save) { try { localStorage.setItem("ib-lang", lang); } catch (e) {} }
     try {
       var u = new URL(window.location.href);
@@ -1417,9 +1635,25 @@
   try { initial = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
   if (!initial) { try { initial = localStorage.getItem("ib-lang"); } catch (e) {} }
   if (!initial || LANGS.indexOf(initial) === -1) initial = "en";
+  var langMenu = document.getElementById("langMenu");
+  var langCurrent = document.getElementById("langCurrent");
+  function closeLang(){
+    if (!langMenu) return;
+    langMenu.classList.remove("open");
+    if (langCurrent) langCurrent.setAttribute("aria-expanded", "false");
+  }
+  if (langMenu && langCurrent) {
+    langCurrent.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = langMenu.classList.toggle("open");
+      langCurrent.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function(e){ if (!langMenu.contains(e.target)) closeLang(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLang(); });
+  }
   var btnsAll = document.querySelectorAll("[data-lang-btn]");
   for (var b = 0; b < btnsAll.length; b++) {
-    btnsAll[b].addEventListener("click", function(){ setLang(this.getAttribute("data-lang-btn"), true); });
+    btnsAll[b].addEventListener("click", function(){ setLang(this.getAttribute("data-lang-btn"), true); closeLang(); });
   }
   setLang(initial, false);
 })();

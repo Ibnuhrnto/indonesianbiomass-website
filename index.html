@@ -67,8 +67,15 @@
         "@type": "PostalAddress",
         "streetAddress": "Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong",
         "addressRegion": "Sulawesi Tengah",
+        "postalCode": "94375",
         "addressCountry": "ID"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -0.0369141,
+        "longitude": 120.0604632
+      },
+      "hasMap": "https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6",
       "description": "Indonesian exporter of palm biomass products: Palm Kernel Expeller (PKE), Palm Kernel Meal (PKM) and Palm Kernel Shell (PKS).",
       "contactPoint": {
         "@type": "ContactPoint",
@@ -429,6 +436,15 @@
   .ledger dd{margin:0;font-weight:600;font-size:15.5px;overflow-wrap:break-word;min-width:0}
   .ledger dd a{text-decoration:none}
   .ledger dd a:hover{text-decoration:underline}
+  .ledger-map{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--green)}
+  @media (prefers-color-scheme: dark){ .ledger-map{color:#9CCBAA} }
+  .ledger-map-icon{
+    flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);background:var(--card);color:var(--green);border-radius:8px;
+  }
+  @media (prefers-color-scheme: dark){ .ledger-map-icon{color:#9CCBAA} }
+  .ledger-map-icon svg{width:16px;height:16px;flex:none}
+  .ledger-map:hover .ledger-map-icon{background:var(--green);border-color:var(--green);color:#fff}
 
   /* director block inside About */
   .director{
@@ -633,6 +649,7 @@
     color:#9DB294;font-weight:500;
   }
   .contact-value{color:#fff;font-weight:600;font-size:15.5px;overflow-wrap:break-word}
+  .contact-sub{color:#CBD6C2;font-weight:500;font-size:13.5px}
   .contact-row:hover .contact-value{text-decoration:underline;text-underline-offset:3px}
   .contact-note{margin-top:var(--s2)}
   .foot-bottom{
@@ -783,7 +800,7 @@
             <div class="row"><dt data-i18n="ledger_products">Products</dt><dd data-i18n="ledger_products_val">PKE, PKM and PKS</dd></div>
             <div class="row"><dt>Email</dt><dd><a href="mailto:info@indonesianbiomass.com">info@<wbr />indonesianbiomass.com</a></dd></div>
             <div class="row"><dt>WhatsApp</dt><dd><a href="https://wa.me/6285796660014" target="_blank" rel="noopener">+62 857-9666-0014</a></dd></div>
-            <div class="row"><dt data-i18n="ledger_address">Address</dt><dd>Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia</dd></div>
+            <div class="row"><dt data-i18n="ledger_address">Address</dt><dd><a href="https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6" target="_blank" rel="noopener">Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375, Indonesia</a><br /><a class="ledger-map" href="https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6" target="_blank" rel="noopener"><span class="ledger-map-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7.5-6-7.5-11.3a7.5 7.5 0 1 1 15 0c0 5.2-7.5 11.3-7.5 11.3Z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="lbl_view_maps">View on Google Maps</span></a></dd></div>
           </dl>
         </div>
       </div>
@@ -1079,7 +1096,7 @@
         <h3 data-i18n="foot_company_h">Company</h3>
         <p data-i18n-html="foot_company_p"><strong style="color:#fff">PT Riyadhul Asybaal International</strong><br />
         Director: Ibnu Harianto<br />
-        Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia</p>
+        <a href="https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6" target="_blank" rel="noopener">Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375, Indonesia</a></p>
       </div>
       <div>
         <h3 data-i18n="foot_contact_h">Direct contact</h3>
@@ -1091,6 +1108,10 @@
           <a class="contact-row" href="https://wa.me/6285796660014" target="_blank" rel="noopener" aria-label="WhatsApp Business: +62 857-9666-0014">
             <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 7.8c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.4.5c.6 1.1 1.4 1.9 2.5 2.5l.5-.4c.2-.1.4-.2.6-.1l1.7.7c.4.1.4.3.4.5v.6c0 .3 0 .6-.5.8-2.9 1-7.9-3.2-7.3-7Z" fill="currentColor" stroke="none"/></svg></span>
             <span class="contact-text"><span class="contact-label">WhatsApp Business</span><span class="contact-value">+62 857-9666-0014</span></span>
+          </a>
+          <a class="contact-row" href="https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6" target="_blank" rel="noopener" aria-label="Office address on Google Maps: PT Riyadhul Asybaal International, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375, Indonesia">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7.5-6-7.5-11.3a7.5 7.5 0 1 1 15 0c0 5.2-7.5 11.3-7.5 11.3Z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span>
+            <span class="contact-text"><span class="contact-label" data-i18n="lbl_office_address">Office address</span><span class="contact-value">Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375</span><span class="contact-sub" data-i18n="lbl_view_maps">View on Google Maps</span></span>
           </a>
           <a class="contact-row" href="https://www.instagram.com/indonesianbiomass" target="_blank" rel="noopener" aria-label="Instagram: @indonesianbiomass">
             <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></span>
@@ -1334,8 +1355,8 @@
     btn_wa:"Kirim via WhatsApp", btn_mail:"Kirim via Email",
     fineprint:"Kolom bertanda * wajib diisi. Mengirim akan membuka WhatsApp atau aplikasi email Anda dengan teks inquiry yang siap. Periksa di sana, lalu tekan kirim.",
     foot_h:"Bicarakan kebutuhan Anda dengan kami", foot_company_h:"Perusahaan",
-    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />Direktur: Ibnu Harianto<br />Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia",
-    foot_contact_h:"Kontak langsung", lbl_website:"Situs Web",
+    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />Direktur: Ibnu Harianto<br /><a href='https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6' target='_blank' rel='noopener'>Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375, Indonesia</a>",
+    foot_contact_h:"Kontak langsung", lbl_website:"Situs Web", lbl_office_address:"Alamat kantor", lbl_view_maps:"Lihat di Google Maps",
     foot_note:"Anda akan mendapat balasan lebih cepat jika pesan pertama Anda sudah mencakup hal-hal dasar. Beri tahu kami produk apa yang Anda butuhkan dan spesifikasinya, berapa volumenya, dan ke pelabuhan mana tujuannya.",
     foot_copy:"© 2026 PT Riyadhul Asybaal International, eksportir PKE, PKM dan PKS dari Indonesia. Hak cipta dilindungi.",
     wa_float:"WhatsApp Kami",
@@ -1418,8 +1439,8 @@
     btn_wa:"通过 WhatsApp 发送", btn_mail:"通过电子邮件发送",
     fineprint:"带 * 的字段为必填项。发送将打开 WhatsApp 或您的电子邮件应用，询盘文本已准备好。请在那里检查，然后按发送。",
     foot_h:"与我们沟通您的需求", foot_company_h:"公司",
-    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />董事：Ibnu Harianto<br />Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah，印度尼西亚",
-    foot_contact_h:"直接联系", lbl_website:"网站",
+    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />董事：Ibnu Harianto<br /><a href='https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6' target='_blank' rel='noopener'>Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375，印度尼西亚</a>",
+    foot_contact_h:"直接联系", lbl_website:"网站", lbl_office_address:"办公地址", lbl_view_maps:"在 Google 地图上查看",
     foot_note:"如果您的第一条消息已经涵盖基本信息，您会更快收到回复。请告诉我们您需要哪种产品和什么规格、数量多少，以及运往哪个港口。",
     foot_copy:"© 2026 PT Riyadhul Asybaal International，印度尼西亚 PKE、PKM 和 PKS 出口商。保留所有权利。",
     wa_float:"WhatsApp 联系我们",
@@ -1502,8 +1523,8 @@
     btn_wa:"Gửi qua WhatsApp", btn_mail:"Gửi qua Email",
     fineprint:"Các trường đánh dấu * là bắt buộc. Việc gửi sẽ mở WhatsApp hoặc ứng dụng email của bạn với nội dung yêu cầu đã sẵn sàng. Hãy kiểm tra tại đó, rồi nhấn gửi.",
     foot_h:"Trao đổi với chúng tôi về nhu cầu của bạn", foot_company_h:"Công ty",
-    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />Giám đốc: Ibnu Harianto<br />Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia",
-    foot_contact_h:"Liên hệ trực tiếp", lbl_website:"Trang web",
+    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />Giám đốc: Ibnu Harianto<br /><a href='https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6' target='_blank' rel='noopener'>Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375, Indonesia</a>",
+    foot_contact_h:"Liên hệ trực tiếp", lbl_website:"Trang web", lbl_office_address:"Địa chỉ văn phòng", lbl_view_maps:"Xem trên Google Maps",
     foot_note:"Bạn sẽ nhận được phản hồi nhanh hơn nếu tin nhắn đầu tiên của bạn đã bao gồm các thông tin cơ bản. Hãy cho chúng tôi biết bạn cần sản phẩm nào và quy cách gì, khối lượng bao nhiêu, và hàng đi đến cảng nào.",
     foot_copy:"© 2026 PT Riyadhul Asybaal International, nhà xuất khẩu PKE, PKM và PKS từ Indonesia. Bảo lưu mọi quyền.",
     wa_float:"Nhắn WhatsApp cho chúng tôi",
@@ -1586,8 +1607,8 @@
     btn_wa:"WhatsAppで送る", btn_mail:"メールで送る",
     fineprint:"* の付いた項目は必須です。送信すると、お問い合わせ文が用意された状態でWhatsAppまたはメールアプリが開きます。内容をご確認の上、送信してください。",
     foot_h:"ご要望についてご相談ください", foot_company_h:"会社",
-    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />ディレクター：Ibnu Harianto<br />Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia",
-    foot_contact_h:"直接連絡先", lbl_website:"ウェブサイト",
+    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />ディレクター：Ibnu Harianto<br /><a href='https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6' target='_blank' rel='noopener'>Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375, Indonesia</a>",
+    foot_contact_h:"直接連絡先", lbl_website:"ウェブサイト", lbl_office_address:"事務所住所", lbl_view_maps:"Googleマップで見る",
     foot_note:"最初のメッセージに基本情報が含まれていると、より早く返信できます。必要な製品と仕様、数量、仕向港をお知らせください。",
     foot_copy:"© 2026 PT Riyadhul Asybaal International、インドネシアのPKE、PKM、PKS輸出業者。全著作権所有。",
     wa_float:"WhatsAppで連絡",
@@ -1670,8 +1691,8 @@
     btn_wa:"WhatsApp으로 보내기", btn_mail:"이메일로 보내기",
     fineprint:"* 표시된 항목은 필수입니다. 전송하면 문의 내용이 준비된 상태로 WhatsApp 또는 이메일 앱이 열립니다. 내용을 확인한 뒤 전송을 눌러주세요.",
     foot_h:"요구 사항을 상담하세요", foot_company_h:"회사",
-    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />이사: Ibnu Harianto<br />Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia",
-    foot_contact_h:"직접 연락처", lbl_website:"웹사이트",
+    foot_company_p:"<strong style='color:#fff'>PT Riyadhul Asybaal International</strong><br />이사: Ibnu Harianto<br /><a href='https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6' target='_blank' rel='noopener'>Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah 94375, Indonesia</a>",
+    foot_contact_h:"직접 연락처", lbl_website:"웹사이트", lbl_office_address:"사무실 주소", lbl_view_maps:"Google 지도에서 보기",
     foot_note:"첫 메시지에 기본 정보가 포함되어 있으면 더 빠르게 답변받으실 수 있습니다. 필요한 제품과 사양, 물량, 도착항을 알려주세요.",
     foot_copy:"© 2026 PT Riyadhul Asybaal International, 인도네시아 PKE, PKM 및 PKS 수출업체. All rights reserved.",
     wa_float:"WhatsApp으로 문의",

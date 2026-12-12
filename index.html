@@ -310,11 +310,15 @@
     margin-top:var(--s6);padding-top:var(--s6);border-top:1px solid var(--line);
     display:grid;grid-template-columns:1fr;gap:var(--s4);align-items:start;
   }
-  @media (min-width:860px){ .director{grid-template-columns:300px 1fr;gap:var(--s7)} }
-  .director figure{margin:0;overflow:hidden;background:var(--paper-2)}
-  .director figure img{
-    width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;display:block;
+  @media (min-width:860px){ .director{grid-template-columns:320px 1fr;gap:var(--s7)} }
+  .director figure{
+    margin:0;overflow:hidden;background:var(--paper-2);
+    aspect-ratio:3/4;width:100%;max-width:420px;align-self:start;
   }
+  .director figure img{
+    width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;
+  }
+  @media (max-width:859px){ .director figure{max-width:340px} }
   .director-info{padding-top:var(--s1)}
   .director-role{
     font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;

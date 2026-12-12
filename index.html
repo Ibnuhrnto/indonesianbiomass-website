@@ -341,9 +341,18 @@
   .director-org{font-weight:600;font-size:17px;margin:0 0 var(--s3);color:var(--ink)}
   .director-bio{margin:0 0 var(--s3);color:var(--ink-soft);max-width:56ch}
   .director-bio:last-child{margin-bottom:0}
-  .director-links{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s3)}
-  .director-links a{font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .director-links{display:flex;gap:var(--s2) var(--s3);flex-wrap:wrap;margin-top:var(--s3)}
+  .director-links a{font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:6px;display:inline-flex;align-items:center;gap:10px}
   .director-links a:hover{border-bottom-color:var(--green)}
+  .director-icon{
+    flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);background:var(--card);color:var(--green);
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+  }
+  @media (prefers-color-scheme: dark){ .director-icon{color:#9CCBAA} }
+  .director-links a:hover .director-icon{background:var(--green);border-color:var(--green);color:#fff}
+  .director-icon svg{width:18px;height:18px;flex:none}
+  .director-links a>span:last-child{min-width:0;overflow-wrap:anywhere}
 
   /* plantation photograph, full bleed */
   .origin{position:relative;overflow:hidden;background:var(--green-ink)}
@@ -554,7 +563,7 @@
     html{scroll-behavior:auto}
     .hero-media img,.hero .rise{animation:none}
     .origin img,.origin .origin-line,.statement p{transition:none;opacity:1;transform:none}
-    .product figure img,.btn,.wa-float,nav.mainnav a::after{transition:none}
+    .product figure img,.btn,.wa-float,nav.mainnav a::after,.director-icon{transition:none}
   }
 </style>
 </head>
@@ -643,9 +652,9 @@
           <p class="director-org">Founder &amp; Director, PT Riyadhul Asybaal International</p>
           <p class="director-bio">Ibnu Harianto founded the company and directs it day to day. Buyers speak with him directly. The conversation usually starts with the specification you need. Once that is settled, he discusses price with you and agrees how the shipment will be handled.</p>
           <div class="director-links">
-            <a href="mailto:director@indonesianbiomass.com">director@indonesianbiomass.com</a>
-            <a href="https://www.linkedin.com/in/ibnuharianto" target="_blank" rel="noopener" aria-label="LinkedIn profile of Ibnu Harianto">LinkedIn</a>
-            <a href="https://www.instagram.com/ibnuhrnto" target="_blank" rel="noopener" aria-label="Instagram profile of Ibnu Harianto, @ibnuhrnto">Instagram</a>
+            <a href="mailto:director@indonesianbiomass.com" aria-label="Email: director@indonesianbiomass.com"><span class="director-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>director@indonesianbiomass.com</span></a>
+            <a href="https://www.linkedin.com/in/ibnuharianto" target="_blank" rel="noopener" aria-label="LinkedIn profile of Ibnu Harianto"><span class="director-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></span><span>LinkedIn</span></a>
+            <a href="https://www.instagram.com/ibnuhrnto" target="_blank" rel="noopener" aria-label="Instagram profile of Ibnu Harianto, @ibnuhrnto"><span class="director-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></span><span>Instagram</span></a>
           </div>
         </div>
       </div>

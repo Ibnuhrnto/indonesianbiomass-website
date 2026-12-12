@@ -217,10 +217,11 @@
   .brand img{width:40px;height:40px}
   .brand b{font-weight:800;line-height:1.2;font-size:15.5px;display:block;letter-spacing:-.01em}
   .brand small{font-size:12.5px;color:var(--ink-soft);display:block;line-height:1.3}
-  nav.mainnav{margin-left:auto;display:flex;gap:var(--s1)}
+  nav.mainnav{margin-left:auto;display:flex;gap:var(--s1);flex-wrap:nowrap;min-width:0}
   nav.mainnav a{
     color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;
     padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;position:relative;
+    white-space:nowrap;word-break:keep-all;flex:none;
   }
   nav.mainnav a::after{
     content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--green);
@@ -241,12 +242,27 @@
   .btn-outline{background:transparent;color:var(--green);border-color:var(--green)}
   .btn-outline:hover{background:var(--green);color:#fff}
   @media (prefers-color-scheme: dark){ .btn-outline{color:#9CCBAA;border-color:#9CCBAA} .btn-outline:hover{color:#fff} }
-  .topbar .btn{margin-left:var(--s2)}
+  .topbar .btn{margin-left:var(--s2);white-space:nowrap;word-break:keep-all;flex:none}
+  .btn{word-break:keep-all}
+  /* CJK header: tighter nav and CTA so Japanese, Korean and Chinese
+     labels stay on one line instead of breaking character by character. */
+  html[lang="ja"] .topbar-in, html[lang="ko"] .topbar-in, html[lang="zh-CN"] .topbar-in{gap:var(--s2)}
+  html[lang="ja"] nav.mainnav, html[lang="ko"] nav.mainnav, html[lang="zh-CN"] nav.mainnav{gap:2px}
+  html[lang="ja"] nav.mainnav a, html[lang="ko"] nav.mainnav a, html[lang="zh-CN"] nav.mainnav a{font-size:14px;padding:10px 8px;letter-spacing:0}
+  html[lang="ja"] .topbar .btn, html[lang="ko"] .topbar .btn, html[lang="zh-CN"] .topbar .btn{font-size:14.5px;padding:0 18px}
+  html[lang="ja"] .brand b, html[lang="ko"] .brand b, html[lang="zh-CN"] .brand b{font-size:14.5px}
+  html[lang="ja"] .brand small, html[lang="ko"] .brand small, html[lang="zh-CN"] .brand small{font-size:12px}
+  @media (max-width:1180px) and (min-width:821px){
+    .topbar-in{gap:var(--s2)}
+    nav.mainnav a{padding:10px 8px;font-size:14.5px}
+    .topbar .btn{padding:0 18px}
+    .brand b{font-size:14.5px}
+  }
   @media (max-width:820px){
     nav.mainnav{display:none}
     .brand small{display:none}
     /* Mobile header: everything stays in normal flow and wraps.
-       Row 1 = logo + company name + language pill.
+       Row 1 = logo + company name + language pill + hamburger.
        Row 2 = Send Inquiry, right-aligned. Nothing is positioned
        over the company name, so no overlap at 360-430px. */
     .topbar-in{
@@ -257,7 +273,7 @@
     }
     .brand{
       order:1;gap:10px;min-width:0;
-      flex:1 1 auto;max-width:calc(100% - 72px);margin-right:0;
+      flex:1 1 auto;max-width:calc(100% - 118px);margin-right:0;
     }
     .brand picture{flex:none}
     .brand img{width:36px;height:36px}
@@ -268,8 +284,14 @@
       overflow:hidden;overflow-wrap:break-word;word-break:normal;
     }
     .lang-menu{order:2;margin-left:auto}
+    .nav-toggle{
+      order:3;display:inline-flex;align-items:center;justify-content:center;flex:none;
+      width:42px;height:42px;min-height:42px;padding:0;cursor:pointer;
+      background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+    }
+    .nav-toggle:hover{border-color:var(--green)}
     .topbar .btn{
-      order:3;margin-left:auto;flex:0 1 auto;min-width:0;
+      order:4;margin-left:auto;flex:0 1 auto;min-width:0;
       white-space:normal;text-align:center;
       padding:0 16px;min-height:42px;font-size:14px;line-height:1.2;
     }
@@ -277,7 +299,7 @@
   @media (max-width:400px){
     .brand b{font-size:12.5px}
     .brand img{width:32px;height:32px}
-    .brand{max-width:calc(100% - 68px)}
+    .brand{max-width:calc(100% - 112px)}
     .topbar .btn{font-size:13.5px;padding:0 14px}
   }
 
@@ -322,6 +344,20 @@
     .lang-current .code-label{display:none}
     .lang-dropdown{right:0;left:auto;max-width:calc(100vw - 32px)}
   }
+  /* mobile navigation: hamburger button + dropdown panel (phones only) */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .mobile-nav{
+    border-top:1px solid var(--line);background:var(--paper);
+    padding:10px 16px 14px;display:flex;flex-direction:column;gap:4px;
+  }
+  .mobile-nav a{
+    display:flex;align-items:center;min-height:48px;padding:10px 14px;
+    color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px;border-radius:12px;
+    white-space:nowrap;word-break:keep-all;
+  }
+  .mobile-nav a:hover,.mobile-nav a:active{background:var(--paper-2)}
+  @media (min-width:821px){ .mobile-nav{display:none !important} .nav-toggle{display:none} }
+
   /* ---------- hero ---------- */
   .hero{position:relative;background:var(--green-ink);color:#fff;overflow:hidden}
   .hero-media{position:absolute;inset:0}
@@ -356,14 +392,14 @@
   @media (max-width:640px){ .hero-facts div{padding:12px 16px 12px 0} }
 
   /* hero entrance, plays once on load */
-  @keyframes hero-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
   @keyframes hero-settle{from{transform:scale(1.07)}to{transform:scale(1)}}
-  .hero-media img{animation:hero-settle 1.8s cubic-bezier(.22,.61,.36,1) both}
-  .hero .rise{animation:hero-rise .9s cubic-bezier(.22,.61,.36,1) both}
-  .hero .rise-1{animation-delay:.15s}
-  .hero .rise-2{animation-delay:.3s}
-  .hero .rise-3{animation-delay:.45s}
-  .hero .rise-4{animation-delay:.6s}
+  .hero-media img{animation:hero-settle 1.05s cubic-bezier(.22,.61,.36,1) both}
+  .hero .rise{animation:hero-rise .55s cubic-bezier(.22,.61,.36,1) both}
+  .hero .rise-1{animation-delay:.04s}
+  .hero .rise-2{animation-delay:.1s}
+  .hero .rise-3{animation-delay:.16s}
+  .hero .rise-4{animation-delay:.22s}
 
   /* ---------- sections ---------- */
   section{padding:var(--s7) 0}
@@ -621,17 +657,27 @@
   @media (max-width:640px){
     section{padding:var(--s6) 0}
     .statement{padding:var(--s6) 0}
-    .hero-in{padding-top:var(--s5);padding-bottom:88px}
+    .hero-in{padding-top:var(--s5);padding-bottom:104px}
     .hero-kicker{font-size:12px;letter-spacing:.1em}
-    .hero-facts{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3)}
+    .hero-facts{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3);padding-right:60px}
     .hero-facts div{padding:12px 0}
     .form-actions{flex-direction:column}
     .form-actions .btn{width:100%;justify-content:center}
     .wa-float{
-      width:56px;height:56px;min-height:56px;padding:0;gap:0;right:14px;
+      width:48px;height:48px;min-height:48px;padding:0;gap:0;right:12px;
+      bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       justify-content:center;border-radius:50%;font-size:0;
     }
-    .wa-float svg{width:26px;height:26px}
+    .wa-float svg{width:24px;height:24px}
+    /* clearance so the floating WhatsApp button never sits on content:
+       the footer can always be scrolled fully clear of it */
+    footer{padding-bottom:calc(var(--s5) + 88px)}
+    /* company facts ledger: narrower label column, slightly smaller
+       values, and the email gets room to break cleanly after the @ */
+    .ledger .row{grid-template-columns:92px 1fr;gap:12px}
+    .ledger dt{font-size:11px}
+    .ledger dd{font-size:14.5px}
+    .ledger dd a[href^="mailto:"]{font-size:14px;letter-spacing:-.02em}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -674,8 +720,19 @@
         <button type="button" role="option" data-lang-btn="ko" aria-selected="false"><span class="flag" aria-hidden="true">🇰🇷</span>한국어<span class="code">KO</span></button>
       </div>
     </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="sr-only" data-i18n="nav_menu">Menu</span>
+    </button>
     <a class="btn btn-green" href="#inquiry"><span data-i18n="cta_send">Send Inquiry</span></a>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#products" data-i18n="nav_products">Products</a>
+    <a href="#shipment" data-i18n="nav_shipment">Shipment</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -724,7 +781,7 @@
             <div class="row"><dt data-i18n="ledger_legal">Legal name</dt><dd>PT Riyadhul Asybaal International</dd></div>
             <div class="row"><dt data-i18n="ledger_director">Director</dt><dd data-i18n="ledger_director_val">Ibnu Harianto, Founder &amp; Director</dd></div>
             <div class="row"><dt data-i18n="ledger_products">Products</dt><dd data-i18n="ledger_products_val">PKE, PKM and PKS</dd></div>
-            <div class="row"><dt>Email</dt><dd><a href="mailto:info@indonesianbiomass.com">info@indonesianbiomass.com</a></dd></div>
+            <div class="row"><dt>Email</dt><dd><a href="mailto:info@indonesianbiomass.com">info@<wbr />indonesianbiomass.com</a></dd></div>
             <div class="row"><dt>WhatsApp</dt><dd><a href="https://wa.me/6285796660014" target="_blank" rel="noopener">+62 857-9666-0014</a></dd></div>
             <div class="row"><dt data-i18n="ledger_address">Address</dt><dd>Jl. SIS Aljufri, Komplek Pondok Pesantren Alkhairaat Riyadhul Asybaal, Desa Tada, Kec. Tinombo Selatan, Kab. Parigi Moutong, Sulawesi Tengah, Indonesia</dd></div>
           </dl>
@@ -1029,7 +1086,7 @@
         <div class="contact-list">
           <a class="contact-row" href="mailto:info@indonesianbiomass.com" aria-label="Email: info@indonesianbiomass.com">
             <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-            <span class="contact-text"><span class="contact-label">Email</span><span class="contact-value">info@indonesianbiomass.com</span></span>
+            <span class="contact-text"><span class="contact-label">Email</span><span class="contact-value">info@<wbr />indonesianbiomass.com</span></span>
           </a>
           <a class="contact-row" href="https://wa.me/6285796660014" target="_blank" rel="noopener" aria-label="WhatsApp Business: +62 857-9666-0014">
             <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 7.8c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.4.5c.6 1.1 1.4 1.9 2.5 2.5l.5-.4c.2-.1.4-.2.6-.1l1.7.7c.4.1.4.3.4.5v.6c0 .3 0 .6-.5.8-2.9 1-7.9-3.2-7.3-7Z" fill="currentColor" stroke="none"/></svg></span>
@@ -1079,6 +1136,23 @@
       }
     }, { threshold: 0.25 });
     for (var n = 0; n < moments.length; n++) io.observe(moments[n]);
+  }
+
+  /* ---- mobile navigation (hamburger) ---- */
+  var navToggle = document.getElementById('navToggle');
+  var mobileNav = document.getElementById('mobileNav');
+  if (navToggle && mobileNav) {
+    var setNav = function(open){
+      mobileNav.hidden = !open;
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    navToggle.addEventListener('click', function(){ setNav(mobileNav.hidden); });
+    var mLinks = mobileNav.querySelectorAll('a');
+    for (var ml = 0; ml < mLinks.length; ml++) {
+      mLinks[ml].addEventListener('click', function(){ setNav(false); });
+    }
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setNav(false); });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 820) setNav(false); });
   }
 
   /* ---- inquiry form ---- */
@@ -1185,7 +1259,7 @@
 (function(){
   var TRANS = {
   id: {
-    nav_about:"Tentang", nav_products:"Produk", nav_shipment:"Pengiriman", nav_faq:"FAQ", nav_contact:"Kontak", cta_send:"Kirim Inquiry",
+    nav_about:"Tentang", nav_menu:"Menu", nav_products:"Produk", nav_shipment:"Pengiriman", nav_faq:"FAQ", nav_contact:"Kontak", cta_send:"Kirim Inquiry",
     hero_kicker:"PT Riyadhul Asybaal International, Indonesia",
     hero_h1:"Biomassa sawit Indonesia, diekspor sesuai spesifikasi Anda.",
     hero_lede:"Dari Indonesia kami memasok produk inti sawit untuk pakan dan bahan bakar. Palm Kernel Expeller dan Palm Kernel Meal untuk pembeli pakan. Palm Kernel Shell untuk pembeli energi.",
@@ -1269,7 +1343,7 @@
     v_prefix:"Mohon lengkapi kolom yang wajib diisi: ", v_volnum:"Volume harus berupa angka lebih besar dari nol"
   },
   zh: {
-    nav_about:"关于我们", nav_products:"产品", nav_shipment:"运输", nav_faq:"常见问题", nav_contact:"联系我们", cta_send:"发送询盘",
+    nav_about:"关于我们", nav_menu:"菜单", nav_products:"产品", nav_shipment:"运输", nav_faq:"常见问题", nav_contact:"联系我们", cta_send:"发送询盘",
     hero_kicker:"PT Riyadhul Asybaal International，印度尼西亚",
     hero_h1:"印度尼西亚棕榈生物质，按您的规格出口。",
     hero_lede:"我们从印度尼西亚供应饲料和燃料用棕榈仁产品。棕榈仁压榨粕和棕榈仁粕供应饲料买家，棕榈仁壳供应能源买家。",
@@ -1353,7 +1427,7 @@
     v_prefix:"请填写必填字段：", v_volnum:"数量必须是大于零的数字"
   },
   vi: {
-    nav_about:"Giới thiệu", nav_products:"Sản phẩm", nav_shipment:"Vận chuyển", nav_faq:"Câu hỏi thường gặp", nav_contact:"Liên hệ", cta_send:"Gửi yêu cầu",
+    nav_about:"Giới thiệu", nav_menu:"Menu", nav_products:"Sản phẩm", nav_shipment:"Vận chuyển", nav_faq:"Câu hỏi thường gặp", nav_contact:"Liên hệ", cta_send:"Gửi yêu cầu",
     hero_kicker:"PT Riyadhul Asybaal International, Indonesia",
     hero_h1:"Sinh khối cọ Indonesia, xuất khẩu theo đúng quy cách của bạn.",
     hero_lede:"Từ Indonesia, chúng tôi cung cấp các sản phẩm nhân cọ cho thức ăn chăn nuôi và nhiên liệu. Bã nhân cọ ép (PKE) và bã nhân cọ (PKM) dành cho người mua thức ăn chăn nuôi. Vỏ nhân cọ (PKS) dành cho người mua năng lượng.",
@@ -1437,7 +1511,7 @@
     v_prefix:"Vui lòng điền các trường bắt buộc: ", v_volnum:"Khối lượng phải là số lớn hơn không"
   },
   ja: {
-    nav_about:"会社概要", nav_products:"製品", nav_shipment:"輸送", nav_faq:"よくある質問", nav_contact:"お問い合わせ", cta_send:"お問い合わせを送る",
+    nav_about:"会社概要", nav_menu:"メニュー", nav_products:"製品", nav_shipment:"輸送", nav_faq:"よくある質問", nav_contact:"お問い合わせ", cta_send:"お問い合わせを送る",
     hero_kicker:"PT Riyadhul Asybaal International、インドネシア",
     hero_h1:"インドネシア産パームバイオマスを、ご指定の仕様で輸出します。",
     hero_lede:"インドネシアから、飼料用および燃料用のパーム核製品を供給します。パーム核エクスペラーとパーム核ミールは飼料バイヤー向け、パーム核シェルはエネルギーバイヤー向けです。",
@@ -1521,7 +1595,7 @@
     v_prefix:"必須項目を入力してください：", v_volnum:"数量は0より大きい数値で入力してください"
   },
   ko: {
-    nav_about:"회사 소개", nav_products:"제품", nav_shipment:"운송", nav_faq:"자주 묻는 질문", nav_contact:"연락처", cta_send:"문의 보내기",
+    nav_about:"회사 소개", nav_menu:"메뉴", nav_products:"제품", nav_shipment:"운송", nav_faq:"자주 묻는 질문", nav_contact:"연락처", cta_send:"문의 보내기",
     hero_kicker:"PT Riyadhul Asybaal International, 인도네시아",
     hero_h1:"인도네시아산 팜 바이오매스를 귀사의 사양에 맞춰 수출합니다.",
     hero_lede:"인도네시아에서 사료용 및 연료용 팜커널 제품을 공급합니다. 팜커널 익스펠러와 팜커널 밀은 사료 바이어에게, 팜커널 쉘은 에너지 바이어에게 공급됩니다.",

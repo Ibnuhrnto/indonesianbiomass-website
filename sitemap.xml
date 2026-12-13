@@ -2,9 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://indonesianbiomass.com/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://indonesianbiomass.com/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://indonesianbiomass.com/?lang=id"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://indonesianbiomass.com/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://indonesianbiomass.com/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://indonesianbiomass.com/?lang=vi"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://indonesianbiomass.com/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://indonesianbiomass.com/?lang=ko"/>

@@ -438,6 +438,12 @@
     .brand{max-width:calc(100% - 112px)}
     .topbar .btn{font-size:13.5px;padding:0 14px}
   }
+  html,body{overflow-x:clip}
+  @media (max-width:400px){
+    .hero h1{font-size:38px}
+    .coco-card{padding:var(--s3)}
+    .coco-card .btn{white-space:normal;text-align:center;justify-content:center}
+  }
 
 
   /* language switcher: compact pill + dropdown */
@@ -945,8 +951,9 @@
      width, so the hamburger layout now covers phones and tablets.
      Row 1 is logo, language and hamburger. Row 2 is the inquiry CTA.
      Nothing overlaps at 320, 360, 390 or 430px in any language. */
-  @media (max-width:1180px){
+  @media (max-width:1400px){
     nav.mainnav{display:none !important}
+    .mobile-nav:not([hidden]){display:flex !important}
     .topbar-in{
       flex-wrap:wrap;align-items:center;
       column-gap:10px;row-gap:10px;
@@ -981,7 +988,11 @@
       padding:0 16px;min-height:42px;font-size:14px;line-height:1.2;
     }
   }
-  @media (min-width:1181px){
+  @media (min-width:1401px){
+    .wrap{max-width:1320px}
+    .topbar-in{gap:var(--s2)}
+    nav.mainnav{gap:2px}
+    nav.mainnav a{padding:10px 8px;font-size:14.5px}
     .mobile-nav{display:none !important}
     .nav-toggle{display:none !important}
   }

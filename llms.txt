@@ -4,13 +4,13 @@ Indonesian exporter of palm biomass, corn cob, coconut waste products and palm o
 
 Palm biomass and corn cob products: Palm Kernel Expeller (PKE, HS 230660), Palm Kernel Meal (PKM, HS 230660), Palm Kernel Shell (PKS, HS 140490), and Corn Cob Meal / Granule (HS 230800).
 
-Coconut waste products: Copra Expeller / Bungkil Kopra (HS 2306.50), Coconut Shell Charcoal (HS 4402.20), Cocopeat, Coir Fiber, Coconut Shell Briquettes / Briket Arang Tempurung (HS 4402.20), and Activated Carbon (HS 3802.10).
+Coconut waste products: Copra Expeller / Bungkil Kopra (HS 2306.50), Coconut Shell Charcoal (HS 4402.20), Cocopeat (HS 5305.00 or 1404.90, confirmed per destination), Coir Fiber (HS 5305.00), Coconut Shell Briquettes / Briket Arang Tempurung (HS 4402.20), and Activated Carbon (HS 3802.10).
 
 Palm Biomass Pellets / EFB Pellets (HS 1404.90.92) are quoted on enquiry only, with supply from partner mills in Indonesia. Japanese FIT/FIP buyers usually need supply-chain certification such as GGL or RSB from the producing mill. Certification sits with the partner mill, not with PT Riyadhul Asybaal International, and the certificate scope for the specific lot is confirmed before quotation. No pellet stock, plant or capacity is claimed.
 
-Refinery residues, quoted on enquiry with supply from partner refineries and exporters, no public prices: PFAD / Palm Fatty Acid Distillate (HS 3823.19.20), PAO / Palm Acid Oil, also traded as soapstock (tariff classification confirmed per lot), and Palm Wax (flakes and pastilles). PFAD and PAO move as heated liquid cargo, usually in flexitanks arranged by the partner refinery. Palm Wax moves bagged or in cartons.
+Refinery residues, quoted on enquiry with supply from partner refineries and exporters, no public prices: PFAD / Palm Fatty Acid Distillate (HS 3823.19.20), PAO / Palm Acid Oil, also traded as soapstock (tariff classification confirmed per lot), and Palm Wax (flakes and pastilles; tariff classification depends on the exact material and is confirmed per lot). PFAD and PAO are quoted on FFA, moisture and impurities (M&I) and iodine value (IV). PFAD and PAO move as heated liquid cargo, usually in flexitanks arranged by the partner refinery. Palm Wax moves bagged or in cartons.
 
-Coconut shell charcoal and briquettes are shipped as dangerous goods where the carrier and current IMDG rules require it (UN 1361, Class 4.2). Packing, documents and carrier acceptance are confirmed per destination before quotation. These products are not offered as non-dangerous goods.
+Coconut shell charcoal and briquettes ship as dangerous goods under IMDG (UN 1361, Class 4.2, SP978). Since 1 January 2026 there is no test-based non-DG exemption. Weathering, packing, documents and carrier acceptance are confirmed per destination before quotation. These products are not offered as non-dangerous goods. Activated carbon is UN 1362, Class 4.2, unless the IMDG SP979 steam-activated exemption with shipper certificate applies; confirmed per lot.
 
 Director and founder: Ibnu Harianto, director@indonesianbiomass.com
 Company email: info@indonesianbiomass.com
@@ -37,5 +37,5 @@ Last updated: 2026-12-13
 ## Buyer answers
 Minimum order, Incoterms and payment terms depend on product, volume, packaging, loading port and destination port, and are confirmed in writing in the quotation.
 China GACC registration and Japan GGL or RSB certification sit with the producing mill or partner exporter and are confirmed for the specific lot before quotation.
-Coconut shell charcoal and briquettes move as dangerous goods where carrier and IMDG rules require it, UN 1361, Class 4.2, and are not offered as non-dangerous goods.
+Coconut shell charcoal and briquettes ship as dangerous goods under IMDG, UN 1361, Class 4.2, SP978, with no test-based non-DG exemption since 1 January 2026, and are not offered as non-dangerous goods. Activated carbon is UN 1362, Class 4.2, unless the SP979 steam-activated exemption applies.
 No fixed prices, stock, warehouse, plant capacity or certification is claimed on the website. Quotations are built after supply is checked against buyer specification.

@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Palm Kernel Expeller (PKE) Supplier Indonesia | Palm Kernel Meal &amp; Palm Kernel Shell Exporter, PT Riyadhul Asybaal International</title>
-<meta name="description" content="PT Riyadhul Asybaal International is an Indonesian exporter of Palm Kernel Expeller (PKE), Palm Kernel Meal (PKM) and Palm Kernel Shell (PKS) for feed mills and biomass energy buyers. Container and bulk vessel shipments from Indonesia. Send a structured inquiry for a quotation against your specification." />
-<meta name="keywords" content="Palm Kernel Expeller supplier Indonesia, PKE exporter Indonesia, Palm Kernel Meal, PKM supplier, Palm Kernel Shell, PKS biomass fuel, palm biomass exporter Indonesia, HS 230660, HS 140490" />
+<meta name="description" content="PT Riyadhul Asybaal International is an Indonesian exporter of Palm Kernel Expeller (PKE), Palm Kernel Meal (PKM), Palm Kernel Shell (PKS) and coconut waste products: Copra Expeller, Coconut Shell Charcoal, Cocopeat and Coir Fiber. Container and bulk vessel shipments from Indonesia. Send a structured inquiry for a quotation against your specification." />
+<meta name="keywords" content="Palm Kernel Expeller supplier Indonesia, PKE exporter Indonesia, Palm Kernel Meal, PKM supplier, Palm Kernel Shell, PKS biomass fuel, palm biomass exporter Indonesia, HS 230660, HS 140490, Copra Expeller Indonesia, bungkil kopra, HS 230650, Coconut Shell Charcoal Indonesia, HS 440220, Cocopeat Indonesia, Coir Fiber Indonesia" />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="PT Riyadhul Asybaal International" />
 <meta name="geo.region" content="ID-SG" />
@@ -76,7 +76,7 @@
         "longitude": 120.0604632
       },
       "hasMap": "https://maps.app.goo.gl/9eqZB9MZnHhnGRkK6",
-      "description": "Indonesian exporter of palm biomass products: Palm Kernel Expeller (PKE), Palm Kernel Meal (PKM) and Palm Kernel Shell (PKS).",
+      "description": "Indonesian exporter of palm biomass products (Palm Kernel Expeller (PKE), Palm Kernel Meal (PKM), Palm Kernel Shell (PKS)) and coconut waste products (Copra Expeller, Coconut Shell Charcoal, Cocopeat, Coir Fiber; coconut shell briquettes and activated carbon on request).",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
@@ -132,6 +132,60 @@
       "additionalProperty": [
         { "@type": "PropertyValue", "name": "HS Code", "value": "230800" }
       ]
+    },
+    {
+      "@type": "Product",
+      "name": "Copra Expeller (Bungkil Kopra)",
+      "category": "Animal feed ingredient",
+      "description": "Copra Expeller is the solid residue left after coconut oil is pressed from dried coconut flesh (copra). It is used as an energy and protein feed ingredient. HS code 2306.50.",
+      "brand": { "@id": "https://indonesianbiomass.com/#organization" },
+      "countryOfOrigin": "Indonesia",
+      "additionalProperty": [
+        { "@type": "PropertyValue", "name": "HS Code", "value": "230650" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Coconut Shell Charcoal",
+      "category": "Charcoal and activated carbon raw material",
+      "description": "Coconut Shell Charcoal is made by carbonising coconut shells. It is used as fuel and as raw material for activated carbon and briquettes. HS code 4402.20. Shipped as dangerous goods where the carrier and current IMDG rules require it (UN 1361, Class 4.2); packing and documents, plus carrier acceptance, are confirmed per destination before quotation.",
+      "brand": { "@id": "https://indonesianbiomass.com/#organization" },
+      "countryOfOrigin": "Indonesia",
+      "additionalProperty": [
+        { "@type": "PropertyValue", "name": "HS Code", "value": "440220" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Cocopeat",
+      "category": "Growing medium",
+      "description": "Cocopeat is the pith from coconut husks, processed and usually compressed into blocks for transport. Growers use it as a growing medium and soil conditioner. Quoted against buyer specification for electrical conductivity (EC), moisture and block size.",
+      "brand": { "@id": "https://indonesianbiomass.com/#organization" },
+      "countryOfOrigin": "Indonesia"
+    },
+    {
+      "@type": "Product",
+      "name": "Coir Fiber",
+      "category": "Natural fibre",
+      "description": "Coir Fiber is the coarse fibre taken from the husk of the coconut. It is used in ropes, mats, brushes, erosion control products and growing media mixes. Quoted against buyer specification for fibre length and moisture.",
+      "brand": { "@id": "https://indonesianbiomass.com/#organization" },
+      "countryOfOrigin": "Indonesia"
+    },
+    {
+      "@type": "Product",
+      "name": "Coconut Shell Briquettes (on request)",
+      "category": "Charcoal briquettes",
+      "description": "Coconut shell briquettes are available on request only. Availability is checked against the buyer specification and volume, and the destination port, before any quotation. Shipped as dangerous goods where the carrier and current IMDG rules require it (UN 1361, Class 4.2).",
+      "brand": { "@id": "https://indonesianbiomass.com/#organization" },
+      "countryOfOrigin": "Indonesia"
+    },
+    {
+      "@type": "Product",
+      "name": "Activated Carbon (on request)",
+      "category": "Activated carbon",
+      "description": "Activated carbon is available on request only. Availability is checked against the buyer specification and volume, and the destination port, before any quotation.",
+      "brand": { "@id": "https://indonesianbiomass.com/#organization" },
+      "countryOfOrigin": "Indonesia"
     },
     {
       "@type": "FAQPage",
@@ -586,6 +640,27 @@
   }
   .product .spec-line b{color:var(--ink);font-weight:600}
 
+  /* coconut waste cards */
+  .coco-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);margin-top:var(--s5)}
+  @media (min-width:960px){ .coco-grid{grid-template-columns:1fr 1fr} }
+  .coco-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:var(--s4)}
+  .coco-card .code{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;
+    color:var(--brown);margin:0 0 var(--s2);text-transform:uppercase;
+  }
+  .coco-card h3{font-size:24px;margin-bottom:var(--s2)}
+  .coco-card .def{font-size:17px;line-height:1.5;margin:0 0 var(--s2)}
+  .coco-card .uses{margin:0 0 var(--s3);color:var(--ink-soft)}
+  .coco-card .spec-line{
+    font-size:14.5px;color:var(--ink-soft);margin:0 0 var(--s4);
+    padding-top:var(--s2);border-top:1px solid var(--line);
+  }
+  .coco-card .spec-line b{color:var(--ink);font-weight:600}
+  .coco-note{margin-top:var(--s4);border:1px solid var(--line);border-radius:20px;padding:var(--s3) var(--s4);background:var(--paper-2);color:var(--ink-soft)}
+  .coco-note p{margin:0 0 var(--s2)}
+  .coco-note p:last-child{margin:0}
+  .coco-note b{color:var(--ink)}
+
   /* statement block */
   .statement{padding:var(--s7) 0}
   @media (min-width:1024px){ .statement{padding:var(--s8) 0} }
@@ -815,6 +890,7 @@
     <nav class="mainnav" aria-label="Main navigation">
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#products" data-i18n="nav_products">Products</a>
+      <a href="#coconut" data-i18n="nav_coconut">Coconut Waste</a>
       <a href="#shipment" data-i18n="nav_shipment">Shipment</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
@@ -842,6 +918,7 @@
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
     <a href="#about" data-i18n="nav_about">About</a>
     <a href="#products" data-i18n="nav_products">Products</a>
+      <a href="#coconut" data-i18n="nav_coconut">Coconut Waste</a>
     <a href="#shipment" data-i18n="nav_shipment">Shipment</a>
     <a href="#faq" data-i18n="nav_faq">FAQ</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
@@ -988,6 +1065,59 @@
     </div>
   </section>
 
+  <!-- COCONUT WASTE -->
+  <section id="coconut" aria-labelledby="coconut-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row" data-gsap-reveal>
+        <h2 id="coconut-h" data-i18n="coco_h">Coconut Waste products from Indonesia</h2>
+        <p class="section-intro" data-i18n="coco_intro">Copra and coconut shell processing leaves material that other industries buy. We quote these products against your specification, the same way as our palm products. Send the values you need and we check supply before we price.</p>
+      </div>
+
+      <div class="coco-grid">
+        <article class="coco-card" id="copra-expeller" data-gsap-reveal>
+          <p class="code" data-i18n="copra_code">HS 2306.50, feed ingredient</p>
+          <h3>Copra Expeller</h3>
+          <p class="def" data-i18n="copra_def">Copra Expeller, also called bungkil kopra, is the solid residue left after coconut oil is pressed from dried coconut flesh (copra).</p>
+          <p class="uses" data-i18n="copra_uses">Feed mills use it in ruminant and poultry rations as a source of energy and protein. Fat and protein levels vary by lot, so buyers state the minimums they require.</p>
+          <p class="spec-line" data-i18n-html="copra_spec">In your inquiry, please state <b>fat %</b>, <b>protein %</b> and your <b>moisture limit</b></p>
+          <a class="btn btn-outline" href="#inquiry" data-product-link="Copra Expeller" data-i18n="copra_btn">Ask for a copra expeller quotation</a>
+        </article>
+
+        <article class="coco-card" id="coconut-shell-charcoal" data-gsap-reveal>
+          <p class="code" data-i18n="char_code">HS 4402.20, coconut shell charcoal</p>
+          <h3>Coconut Shell Charcoal</h3>
+          <p class="def" data-i18n="char_def">Coconut Shell Charcoal is made by carbonising coconut shells. It is a hard, dense charcoal.</p>
+          <p class="uses" data-i18n="char_uses">Buyers use it as fuel and as raw material for activated carbon and briquettes. Fixed carbon, moisture, ash and piece size decide whether a lot fits your process.</p>
+          <p class="spec-line" data-i18n-html="char_spec">In your inquiry, please state <b>fixed carbon %</b>, <b>moisture %</b>, <b>ash %</b> and <b>size</b></p>
+          <a class="btn btn-outline" href="#inquiry" data-product-link="Coconut Shell Charcoal" data-i18n="char_btn">Ask for a charcoal quotation</a>
+        </article>
+
+        <article class="coco-card" id="cocopeat" data-gsap-reveal>
+          <p class="code" data-i18n="peat_code">Growing medium, coconut husk pith</p>
+          <h3>Cocopeat</h3>
+          <p class="def" data-i18n="peat_def">Cocopeat is the pith from coconut husks, processed and usually compressed into blocks for transport.</p>
+          <p class="uses" data-i18n="peat_uses">Growers use it as a growing medium and soil conditioner. It holds water and air around roots. Electrical conductivity (EC), moisture and block size are the values buyers usually specify.</p>
+          <p class="spec-line" data-i18n-html="peat_spec">In your inquiry, please state <b>EC</b>, your <b>moisture limit</b> and <b>block size</b></p>
+          <a class="btn btn-outline" href="#inquiry" data-product-link="Cocopeat" data-i18n="peat_btn">Ask for a cocopeat quotation</a>
+        </article>
+
+        <article class="coco-card" id="coir-fiber" data-gsap-reveal>
+          <p class="code" data-i18n="coir_code">Natural fibre, coconut husk</p>
+          <h3>Coir Fiber</h3>
+          <p class="def" data-i18n="coir_def">Coir Fiber is the coarse fibre taken from the husk of the coconut.</p>
+          <p class="uses" data-i18n="coir_uses">It goes into ropes, mats, brushes, erosion control products and growing media mixes. Fibre length and moisture are confirmed against your requirement before quotation.</p>
+          <p class="spec-line" data-i18n-html="coir_spec">In your inquiry, please state <b>fibre length</b> and your <b>moisture limit</b></p>
+          <a class="btn btn-outline" href="#inquiry" data-product-link="Coir Fiber" data-i18n="coir_btn">Ask for a coir fiber quotation</a>
+        </article>
+      </div>
+
+      <div class="coco-note" data-gsap-reveal>
+        <p data-i18n-html="coco_request"><b>On request:</b> coconut shell briquettes and activated carbon. Tell us your specification and volume, plus the destination port. We will check availability before quoting.</p>
+        <p data-i18n="coco_dg">Charcoal and briquettes move as dangerous goods where the carrier and current IMDG rules require it (UN 1361, Class 4.2). We confirm packing and documents, and whether the carrier accepts the cargo for your destination, before we quote. We do not offer these products as non-dangerous goods.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- STATEMENT -->
   <div class="statement moment">
     <div class="wrap">
@@ -1101,6 +1231,12 @@
               <option value="PKM: Palm Kernel Meal">PKM: Palm Kernel Meal</option>
               <option value="PKS: Palm Kernel Shell">PKS: Palm Kernel Shell</option>
               <option value="Corn Cob Meal / Granule">Corn Cob Meal / Granule</option>
+              <option value="Copra Expeller">Copra Expeller (Bungkil Kopra)</option>
+              <option value="Coconut Shell Charcoal">Coconut Shell Charcoal</option>
+              <option value="Cocopeat">Cocopeat</option>
+              <option value="Coir Fiber">Coir Fiber</option>
+              <option value="Coconut Shell Briquettes (on request)">Coconut Shell Briquettes (on request)</option>
+              <option value="Activated Carbon (on request)">Activated Carbon (on request)</option>
             </select>
           </div>
           <div class="field">
@@ -1147,6 +1283,79 @@
               <div class="field">
                 <label for="f-granule" data-i18n="lbl_granule">Granule size</label>
                 <input id="f-granule" type="text" placeholder="e.g. 3–5 mm" data-i18n-ph="ph_granule" />
+              </div>
+            </div>
+          </fieldset>
+
+
+          <fieldset class="spec-group field full" id="spec-copra" hidden>
+            <legend data-i18n="legend_copra">Required specification: copra expeller</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-copra-fat" data-i18n="lbl_fat">Minimum fat (%)</label>
+                <input id="f-copra-fat" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 9" data-i18n-ph="ph_fat" />
+              </div>
+              <div class="field">
+                <label for="f-copra-protein" data-i18n="lbl_protein">Minimum protein (%)</label>
+                <input id="f-copra-protein" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 12" data-i18n-ph="ph_protein" />
+              </div>
+              <div class="field">
+                <label for="f-copra-moisture" data-i18n="lbl_moisture">Maximum moisture (%)</label>
+                <input id="f-copra-moisture" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 15" data-i18n-ph="ph_moisture" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="spec-group field full" id="spec-charcoal" hidden>
+            <legend data-i18n="legend_charcoal">Required specification: coconut shell charcoal / briquettes</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-fc" data-i18n="lbl_fc">Minimum fixed carbon (%)</label>
+                <input id="f-fc" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 75" data-i18n-ph="ph_fc" />
+              </div>
+              <div class="field">
+                <label for="f-char-moisture" data-i18n="lbl_moisture">Maximum moisture (%)</label>
+                <input id="f-char-moisture" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 15" data-i18n-ph="ph_moisture" />
+              </div>
+              <div class="field">
+                <label for="f-char-ash" data-i18n="lbl_ash">Maximum ash (%)</label>
+                <input id="f-char-ash" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 3" data-i18n-ph="ph_ash" />
+              </div>
+              <div class="field">
+                <label for="f-char-size" data-i18n="lbl_size">Piece / briquette size</label>
+                <input id="f-char-size" type="text" placeholder="e.g. 20-50 mm" data-i18n-ph="ph_size" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="spec-group field full" id="spec-cocopeat" hidden>
+            <legend data-i18n="legend_cocopeat">Required specification: cocopeat</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-ec" data-i18n="lbl_ec">Maximum EC (mS/cm)</label>
+                <input id="f-ec" type="text" placeholder="e.g. below 0.5" data-i18n-ph="ph_ec" />
+              </div>
+              <div class="field">
+                <label for="f-coco-moisture" data-i18n="lbl_moisture">Maximum moisture (%)</label>
+                <input id="f-coco-moisture" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 15" data-i18n-ph="ph_moisture" />
+              </div>
+              <div class="field">
+                <label for="f-block" data-i18n="lbl_block">Block size / weight</label>
+                <input id="f-block" type="text" placeholder="e.g. 5 kg block" data-i18n-ph="ph_block" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="spec-group field full" id="spec-coir" hidden>
+            <legend data-i18n="legend_coir">Required specification: coir fiber</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-length" data-i18n="lbl_length">Fibre length</label>
+                <input id="f-length" type="text" placeholder="e.g. 10-20 cm" data-i18n-ph="ph_length" />
+              </div>
+              <div class="field">
+                <label for="f-coir-moisture" data-i18n="lbl_moisture">Maximum moisture (%)</label>
+                <input id="f-coir-moisture" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 15" data-i18n-ph="ph_moisture" />
               </div>
             </div>
           </fieldset>
@@ -1327,16 +1536,29 @@
   var specFeed = document.getElementById('spec-feed');
   var specPks = document.getElementById('spec-pks');
   var specCorn = document.getElementById('spec-corn');
+  var specCopra = document.getElementById('spec-copra');
+  var specCharcoal = document.getElementById('spec-charcoal');
+  var specCocopeat = document.getElementById('spec-cocopeat');
+  var specCoir = document.getElementById('spec-coir');
   var errorBox = document.getElementById('formError');
 
   function isPks(){ return product.value.indexOf('PKS') === 0; }
   function isCorn(){ return product.value.indexOf('Corn Cob') === 0; }
+  function isCopra(){ return product.value.indexOf('Copra Expeller') === 0; }
+  function isCharcoal(){ return product.value.indexOf('Coconut Shell Charcoal') === 0 || product.value.indexOf('Coconut Shell Briquettes') === 0; }
+  function isCocopeat(){ return product.value.indexOf('Cocopeat') === 0; }
+  function isCoir(){ return product.value.indexOf('Coir Fiber') === 0; }
+  function isCoconut(){ return isCopra() || isCharcoal() || isCocopeat() || isCoir() || product.value.indexOf('Activated Carbon') === 0; }
 
   function syncSpec(){
-    if (!product.value) { specFeed.hidden = false; specPks.hidden = true; specCorn.hidden = true; return; }
-    specFeed.hidden = isPks() || isCorn();
+    if (!product.value) { specFeed.hidden = false; specPks.hidden = true; specCorn.hidden = true; specCopra.hidden = true; specCharcoal.hidden = true; specCocopeat.hidden = true; specCoir.hidden = true; return; }
+    specFeed.hidden = isPks() || isCorn() || isCoconut();
     specPks.hidden = !isPks();
     specCorn.hidden = !isCorn();
+    specCopra.hidden = !isCopra();
+    specCharcoal.hidden = !isCharcoal();
+    specCocopeat.hidden = !isCocopeat();
+    specCoir.hidden = !isCoir();
   }
   product.addEventListener('change', syncSpec);
   syncSpec();
@@ -1395,6 +1617,24 @@
     } else if (isCorn()) {
       if (val('f-corn-moisture')) lines.push('Required max. moisture: ' + val('f-corn-moisture') + '%');
       if (val('f-granule')) lines.push('Required granule size: ' + val('f-granule'));
+    } else if (isCopra()) {
+      if (val('f-copra-fat')) lines.push('Required min. fat: ' + val('f-copra-fat') + '%');
+      if (val('f-copra-protein')) lines.push('Required min. protein: ' + val('f-copra-protein') + '%');
+      if (val('f-copra-moisture')) lines.push('Required max. moisture: ' + val('f-copra-moisture') + '%');
+    } else if (isCharcoal()) {
+      if (val('f-fc')) lines.push('Required min. fixed carbon: ' + val('f-fc') + '%');
+      if (val('f-char-moisture')) lines.push('Required max. moisture: ' + val('f-char-moisture') + '%');
+      if (val('f-char-ash')) lines.push('Required max. ash: ' + val('f-char-ash') + '%');
+      if (val('f-char-size')) lines.push('Required size: ' + val('f-char-size'));
+    } else if (isCocopeat()) {
+      if (val('f-ec')) lines.push('Required max. EC: ' + val('f-ec'));
+      if (val('f-coco-moisture')) lines.push('Required max. moisture: ' + val('f-coco-moisture') + '%');
+      if (val('f-block')) lines.push('Required block size / weight: ' + val('f-block'));
+    } else if (isCoir()) {
+      if (val('f-length')) lines.push('Required fibre length: ' + val('f-length'));
+      if (val('f-coir-moisture')) lines.push('Required max. moisture: ' + val('f-coir-moisture') + '%');
+    } else if (isCoconut()) {
+      lines.push('Specification: to be stated in notes');
     } else {
       if (val('f-fat')) lines.push('Required min. fat: ' + val('f-fat') + '%');
       if (val('f-protein')) lines.push('Required min. protein: ' + val('f-protein') + '%');
@@ -1465,6 +1705,45 @@
     corn_uses:"Pembudidaya jamur menggunakannya sebagai bahan substrat, di mana strukturnya yang berpori menahan air dan mendukung pertumbuhan miselium. Produk ini juga digunakan sebagai sumber serat dalam pakan ruminansia. Kadar air dan ukuran granule menentukan apakah suatu lot cocok dengan proses Anda, jadi keduanya dikonfirmasi berdasarkan kebutuhan Anda sebelum penawaran diterbitkan.",
     corn_spec:"Dalam inquiry Anda, mohon sebutkan <b>batas kadar air</b> Anda dan <b>ukuran granule</b> yang Anda gunakan",
     corn_btn:"Minta penawaran bonggol jagung",
+    nav_coconut:"Limbah Kelapa",
+    coco_h:"Produk limbah kelapa dari Indonesia",
+    coco_intro:"Pengolahan kopra dan tempurung kelapa menyisakan material yang dibeli industri lain. Produk ini kami tawarkan berdasarkan spesifikasi Anda, sama seperti produk sawit kami. Kirim nilai yang Anda butuhkan dan kami periksa pasokannya sebelum memberi harga.",
+    copra_code:"HS 2306.50, bahan pakan",
+    copra_def:"Copra Expeller, atau bungkil kopra, adalah sisa padat setelah minyak kelapa diperas dari daging kelapa kering (kopra).",
+    copra_uses:"Pabrik pakan memakainya dalam ransum ruminansia dan unggas sebagai sumber energi dan protein. Kadar lemak dan protein berbeda tiap lot, jadi pembeli menyebutkan batas minimum yang mereka butuhkan.",
+    copra_spec:"Dalam inquiry Anda, sebutkan <b>lemak %</b>, <b>protein %</b> dan <b>batas kadar air</b> Anda",
+    copra_btn:"Minta penawaran bungkil kopra",
+    char_code:"HS 4402.20, arang tempurung kelapa",
+    char_def:"Arang tempurung kelapa dibuat dengan mengarbonisasi tempurung kelapa. Hasilnya arang yang keras dan padat.",
+    char_uses:"Pembeli memakainya sebagai bahan bakar dan bahan baku karbon aktif serta briket. Karbon tetap, kadar air, abu dan ukuran potongan menentukan apakah suatu lot cocok untuk proses Anda.",
+    char_spec:"Dalam inquiry Anda, sebutkan <b>karbon tetap %</b>, <b>kadar air %</b>, <b>abu %</b> dan <b>ukuran</b>",
+    char_btn:"Minta penawaran arang tempurung kelapa",
+    peat_code:"Media tanam, serbuk sabut kelapa",
+    peat_def:"Cocopeat adalah serbuk dari sabut kelapa, diolah dan biasanya dipadatkan menjadi blok untuk pengiriman.",
+    peat_uses:"Petani memakainya sebagai media tanam dan pembenah tanah. Cocopeat menahan air dan udara di sekitar akar. Konduktivitas listrik (EC), kadar air dan ukuran blok adalah nilai yang biasanya ditentukan pembeli.",
+    peat_spec:"Dalam inquiry Anda, sebutkan <b>EC</b>, <b>batas kadar air</b> Anda dan <b>ukuran blok</b>",
+    peat_btn:"Minta penawaran cocopeat",
+    coir_code:"Serat alami, sabut kelapa",
+    coir_def:"Coir Fiber adalah serat kasar yang diambil dari sabut kelapa.",
+    coir_uses:"Serat ini dipakai untuk tali, keset, sikat, produk pengendalian erosi dan campuran media tanam. Panjang serat dan kadar air dikonfirmasi berdasarkan kebutuhan Anda sebelum penawaran.",
+    coir_spec:"Dalam inquiry Anda, sebutkan <b>panjang serat</b> dan <b>batas kadar air</b> Anda",
+    coir_btn:"Minta penawaran coir fiber",
+    coco_request:"<b>Atas permintaan:</b> briket tempurung kelapa dan karbon aktif. Beri tahu kami spesifikasi, volume dan pelabuhan tujuan, dan kami periksa ketersediaannya sebelum memberi penawaran.",
+    coco_dg:"Arang dan briket dikirim sebagai barang berbahaya bila diwajibkan oleh pelayaran dan aturan IMDG yang berlaku (UN 1361, Kelas 4.2). Kami konfirmasi kemasan, dokumen dan penerimaan pelayaran untuk tujuan Anda sebelum memberi penawaran. Kami tidak menawarkan produk ini sebagai barang non-berbahaya.",
+    legend_copra:"Spesifikasi yang dibutuhkan: bungkil kopra",
+    legend_charcoal:"Spesifikasi yang dibutuhkan: arang / briket tempurung kelapa",
+    legend_cocopeat:"Spesifikasi yang dibutuhkan: cocopeat",
+    legend_coir:"Spesifikasi yang dibutuhkan: coir fiber",
+    lbl_fc:"Karbon tetap minimum (%)",
+    lbl_size:"Ukuran potongan / briket",
+    lbl_ec:"EC maksimum (mS/cm)",
+    lbl_block:"Ukuran / berat blok",
+    lbl_length:"Panjang serat",
+    ph_fc:"mis. 75",
+    ph_size:"mis. 20-50 mm",
+    ph_ec:"mis. di bawah 0,5",
+    ph_block:"mis. blok 5 kg",
+    ph_length:"mis. 10-20 cm",
     statement:"Tidak ada daftar harga. <span class=\"accent\">Setiap penawaran dibuat berdasarkan spesifikasi Anda.</span>",
     ship_h:"Kontainer atau kapal curah",
     ship_intro:"Kargo bergerak dengan kontainer atau kapal curah. Rute mana yang cocok tergantung pada berapa banyak yang Anda ambil dan ke mana tujuannya. Cantumkan pelabuhan tujuan dan volume dalam inquiry Anda. Kami akan memberikan penawaran pada rute yang sesuai.",
@@ -1556,6 +1835,45 @@
     corn_uses:"蘑菇种植者将其用作培养基原料，其多孔结构能够保水并支持菌丝生长。它也用作反刍动物饲料中的纤维来源。水分和颗粒大小决定某批产品是否适合您的工艺，因此在报价前会根据您的要求确认这两项。",
     corn_spec:"在询盘中，请注明您的<b>水分上限</b>以及您所使用的<b>颗粒大小</b>",
     corn_btn:"索取玉米芯报价",
+    nav_coconut:"椰子废料",
+    coco_h:"来自印度尼西亚的椰子废料产品",
+    coco_intro:"椰干和椰壳加工会留下其他行业购买的材料。我们按您的规格为这些产品报价，与棕榈产品相同。请发送您需要的数值，我们先核查供应，再报价。",
+    copra_code:"HS 2306.50，饲料原料",
+    copra_def:"椰粕（Copra Expeller，印尼语 bungkil kopra）是从干椰肉（椰干）中压榨椰子油后留下的固体残渣。",
+    copra_uses:"饲料厂将其用于反刍动物和家禽日粮，作为能量和蛋白质来源。脂肪和蛋白质含量因批次而异，因此买家会注明所需的最低值。",
+    copra_spec:"在询盘中，请注明<b>脂肪 %</b>、<b>蛋白质 %</b> 以及您的<b>水分上限</b>",
+    copra_btn:"索取椰粕报价",
+    char_code:"HS 4402.20，椰壳炭",
+    char_def:"椰壳炭由椰壳碳化制成，是一种坚硬致密的木炭。",
+    char_uses:"买家将其用作燃料，以及活性炭和炭块的原料。固定碳、水分、灰分和块度决定某一批次是否适合您的工艺。",
+    char_spec:"在询盘中，请注明<b>固定碳 %</b>、<b>水分 %</b>、<b>灰分 %</b> 和<b>尺寸</b>",
+    char_btn:"索取椰壳炭报价",
+    peat_code:"栽培基质，椰糠",
+    peat_def:"椰糠（Cocopeat）是椰壳纤维中的髓质，经加工后通常压缩成块以便运输。",
+    peat_uses:"种植者将其用作栽培基质和土壤改良剂。它能在根部周围保持水分和空气。电导率（EC）、水分和块体尺寸是买家通常注明的数值。",
+    peat_spec:"在询盘中，请注明<b>EC</b>、您的<b>水分上限</b>和<b>块体尺寸</b>",
+    peat_btn:"索取椰糠报价",
+    coir_code:"天然纤维，椰壳纤维",
+    coir_def:"椰棕纤维（Coir Fiber）是从椰子外壳中提取的粗纤维。",
+    coir_uses:"它用于绳索、地垫、刷子、侵蚀控制产品和栽培基质混合料。纤维长度和水分会在报价前根据您的要求确认。",
+    coir_spec:"在询盘中，请注明<b>纤维长度</b>和您的<b>水分上限</b>",
+    coir_btn:"索取椰棕纤维报价",
+    coco_request:"<b>按需供应：</b>椰壳炭块和活性炭。请告诉我们规格、数量和目的港，我们先核查供应，再报价。",
+    coco_dg:"当承运人和现行 IMDG 规则要求时，木炭和炭块按危险品运输（UN 1361，第 4.2 类）。报价前，我们会针对您的目的地确认包装、文件和承运人接受情况。我们不将这些产品作为非危险品供应。",
+    legend_copra:"所需规格：椰粕",
+    legend_charcoal:"所需规格：椰壳炭 / 炭块",
+    legend_cocopeat:"所需规格：椰糠",
+    legend_coir:"所需规格：椰棕纤维",
+    lbl_fc:"最低固定碳 (%)",
+    lbl_size:"块度 / 炭块尺寸",
+    lbl_ec:"最高 EC (mS/cm)",
+    lbl_block:"块体尺寸 / 重量",
+    lbl_length:"纤维长度",
+    ph_fc:"例如 75",
+    ph_size:"例如 20-50 mm",
+    ph_ec:"例如 低于 0.5",
+    ph_block:"例如 5 kg 块",
+    ph_length:"例如 10-20 cm",
     statement:"没有价目表。<span class=\"accent\">每一份报价都根据您的规格制定。</span>",
     ship_h:"集装箱或散货船",
     ship_intro:"货物通过集装箱或散货船运输。哪种方式合适取决于您的采购量和目的地。请在询盘中填写目的港和数量，我们将按合适的路线报价。",
@@ -1647,6 +1965,45 @@
     corn_uses:"Người trồng nấm sử dụng nó làm thành phần giá thể, nơi cấu trúc xốp của nó giữ nước và hỗ trợ sự phát triển của sợi nấm. Nó cũng được dùng làm nguồn chất xơ trong thức ăn cho động vật nhai lại. Độ ẩm và kích thước hạt quyết định một lô hàng có phù hợp với quy trình của bạn hay không, vì vậy cả hai đều được xác nhận theo yêu cầu của bạn trước khi báo giá.",
     corn_spec:"Trong yêu cầu của bạn, vui lòng nêu <b>giới hạn độ ẩm</b> của bạn và <b>kích thước hạt</b> bạn áp dụng",
     corn_btn:"Yêu cầu báo giá lõi ngô",
+    nav_coconut:"Phụ phẩm dừa",
+    coco_h:"Sản phẩm phụ phẩm dừa từ Indonesia",
+    coco_intro:"Chế biến cơm dừa khô và gáo dừa để lại vật liệu mà các ngành khác mua. Chúng tôi báo giá các sản phẩm này theo quy cách của bạn, giống như sản phẩm cọ dầu. Hãy gửi các giá trị bạn cần và chúng tôi kiểm tra nguồn cung trước khi báo giá.",
+    copra_code:"HS 2306.50, nguyên liệu thức ăn chăn nuôi",
+    copra_def:"Bã dừa ép (Copra Expeller, tiếng Indonesia: bungkil kopra) là phần rắn còn lại sau khi ép dầu dừa từ cơm dừa khô (copra).",
+    copra_uses:"Nhà máy thức ăn chăn nuôi dùng sản phẩm này trong khẩu phần cho động vật nhai lại và gia cầm như nguồn năng lượng và protein. Hàm lượng béo và protein thay đổi theo lô, vì vậy người mua nêu mức tối thiểu họ yêu cầu.",
+    copra_spec:"Trong yêu cầu của bạn, vui lòng nêu <b>chất béo %</b>, <b>protein %</b> và <b>giới hạn độ ẩm</b> của bạn",
+    copra_btn:"Yêu cầu báo giá bã dừa ép",
+    char_code:"HS 4402.20, than gáo dừa",
+    char_def:"Than gáo dừa được làm bằng cách cacbon hóa gáo dừa. Đây là loại than cứng và đặc.",
+    char_uses:"Người mua dùng than này làm nhiên liệu và nguyên liệu cho than hoạt tính và than viên. Cacbon cố định, độ ẩm, tro và kích thước miếng quyết định một lô có phù hợp với quy trình của bạn hay không.",
+    char_spec:"Trong yêu cầu của bạn, vui lòng nêu <b>cacbon cố định %</b>, <b>độ ẩm %</b>, <b>tro %</b> và <b>kích thước</b>",
+    char_btn:"Yêu cầu báo giá than gáo dừa",
+    peat_code:"Giá thể trồng cây, mụn dừa",
+    peat_def:"Mụn dừa (Cocopeat) là phần xốp từ vỏ dừa, được xử lý và thường nén thành khối để vận chuyển.",
+    peat_uses:"Người trồng dùng mụn dừa làm giá thể và chất cải tạo đất. Mụn dừa giữ nước và không khí quanh rễ. Độ dẫn điện (EC), độ ẩm và kích thước khối là các giá trị người mua thường quy định.",
+    peat_spec:"Trong yêu cầu của bạn, vui lòng nêu <b>EC</b>, <b>giới hạn độ ẩm</b> của bạn và <b>kích thước khối</b>",
+    peat_btn:"Yêu cầu báo giá mụn dừa",
+    coir_code:"Sợi tự nhiên, xơ dừa",
+    coir_def:"Xơ dừa (Coir Fiber) là sợi thô lấy từ vỏ dừa.",
+    coir_uses:"Xơ dừa được dùng làm dây thừng, thảm, bàn chải, sản phẩm chống xói mòn và hỗn hợp giá thể trồng cây. Chiều dài sợi và độ ẩm được xác nhận theo yêu cầu của bạn trước khi báo giá.",
+    coir_spec:"Trong yêu cầu của bạn, vui lòng nêu <b>chiều dài sợi</b> và <b>giới hạn độ ẩm</b> của bạn",
+    coir_btn:"Yêu cầu báo giá xơ dừa",
+    coco_request:"<b>Theo yêu cầu:</b> than viên gáo dừa và than hoạt tính. Hãy cho chúng tôi biết quy cách, khối lượng và cảng đích, chúng tôi sẽ kiểm tra nguồn cung trước khi báo giá.",
+    coco_dg:"Than và than viên được vận chuyển như hàng nguy hiểm khi hãng tàu và quy định IMDG hiện hành yêu cầu (UN 1361, Loại 4.2). Chúng tôi xác nhận bao bì, chứng từ và việc hãng tàu chấp nhận cho điểm đến của bạn trước khi báo giá. Chúng tôi không cung cấp các sản phẩm này dưới dạng hàng không nguy hiểm.",
+    legend_copra:"Quy cách yêu cầu: bã dừa ép",
+    legend_charcoal:"Quy cách yêu cầu: than / than viên gáo dừa",
+    legend_cocopeat:"Quy cách yêu cầu: mụn dừa",
+    legend_coir:"Quy cách yêu cầu: xơ dừa",
+    lbl_fc:"Cacbon cố định tối thiểu (%)",
+    lbl_size:"Kích thước miếng / viên than",
+    lbl_ec:"EC tối đa (mS/cm)",
+    lbl_block:"Kích thước / trọng lượng khối",
+    lbl_length:"Chiều dài sợi",
+    ph_fc:"vd. 75",
+    ph_size:"vd. 20-50 mm",
+    ph_ec:"vd. dưới 0,5",
+    ph_block:"vd. khối 5 kg",
+    ph_length:"vd. 10-20 cm",
     statement:"Không có bảng giá. <span class=\"accent\">Mọi báo giá đều được xây dựng theo quy cách của bạn.</span>",
     ship_h:"Container hoặc tàu hàng rời",
     ship_intro:"Hàng hóa di chuyển bằng container hoặc tàu hàng rời. Tuyến nào phù hợp phụ thuộc vào lượng hàng bạn lấy và nơi đến. Hãy ghi cảng đến và khối lượng trong yêu cầu của bạn. Chúng tôi sẽ báo giá theo tuyến phù hợp.",
@@ -1738,6 +2095,45 @@
     corn_uses:"キノコ栽培では培地原料として使用され、その多孔質な構造が水分を保持し、菌糸の成長を支えます。反芻動物の飼料における繊維源としても使用されます。水分と顆粒サイズによって、そのロットがお客様の工程に合うかどうかが決まるため、見積もり前にご要望に照らして両方を確認します。",
     corn_spec:"お問い合わせの際は、<b>水分の上限</b>とご使用の<b>顆粒サイズ</b>をご記入ください",
     corn_btn:"コーンコブの見積もりを依頼する",
+    nav_coconut:"ココナッツ廃材",
+    coco_h:"インドネシア産ココナッツ廃材製品",
+    coco_intro:"コプラとココナッツ殻の加工では、他の産業が購入する材料が残ります。これらの製品もパーム製品と同じく、お客様の仕様に基づいて見積もりします。必要な数値をお送りください。価格を出す前に供給を確認します。",
+    copra_code:"HS 2306.50、飼料原料",
+    copra_def:"コプラエキスペラー（インドネシア語で bungkil kopra）は、乾燥ココナッツ果肉（コプラ）からココナッツオイルを圧搾した後に残る固形残渣です。",
+    copra_uses:"飼料工場では、反芻動物と家禽の飼料にエネルギーとタンパク質の供給源として使用されます。脂肪とタンパク質の含有量はロットごとに異なるため、買い手は必要な最低値を指定します。",
+    copra_spec:"お問い合わせの際は、<b>脂肪 %</b>、<b>タンパク質 %</b>、<b>水分の上限</b>をご記入ください",
+    copra_btn:"コプラエキスペラーの見積もりを依頼する",
+    char_code:"HS 4402.20、ココナッツ殻炭",
+    char_def:"ココナッツ殻炭は、ココナッツの殻を炭化して作ります。硬く密度の高い炭です。",
+    char_uses:"買い手は燃料として、また活性炭やブリケットの原料として使用します。固定炭素、水分、灰分、塊の大きさが、ロットがお客様の工程に合うかどうかを決めます。",
+    char_spec:"お問い合わせの際は、<b>固定炭素 %</b>、<b>水分 %</b>、<b>灰分 %</b>、<b>サイズ</b>をご記入ください",
+    char_btn:"ココナッツ殻炭の見積もりを依頼する",
+    peat_code:"栽培培地、ココピート",
+    peat_def:"ココピートはココナッツの殻の髄質で、加工され、通常は輸送用にブロックに圧縮されます。",
+    peat_uses:"栽培者は栽培培地や土壌改良材として使用します。根の周りに水と空気を保持します。電気伝導度（EC）、水分、ブロックサイズが、買い手が通常指定する数値です。",
+    peat_spec:"お問い合わせの際は、<b>EC</b>、<b>水分の上限</b>、<b>ブロックサイズ</b>をご記入ください",
+    peat_btn:"ココピートの見積もりを依頼する",
+    coir_code:"天然繊維、ココナッツ殻繊維",
+    coir_def:"コイアファイバーは、ココナッツの殻から取り出した粗い繊維です。",
+    coir_uses:"ロープ、マット、ブラシ、侵食防止製品、栽培培地の混合材に使用されます。繊維の長さと水分は、見積もり前にお客様の要望に照らして確認します。",
+    coir_spec:"お問い合わせの際は、<b>繊維の長さ</b>と<b>水分の上限</b>をご記入ください",
+    coir_btn:"コイアファイバーの見積もりを依頼する",
+    coco_request:"<b>ご要望に応じて：</b>ココナッツ殻ブリケットと活性炭。仕様、数量、仕向港をお知らせください。見積もり前に供給を確認します。",
+    coco_dg:"炭とブリケットは、船会社と現行の IMDG 規則が求める場合、危険物として輸送されます（UN 1361、クラス 4.2）。見積もり前に、お客様の仕向地について梱包、書類、船会社の受け入れを確認します。これらの製品を非危険物として提供することはありません。",
+    legend_copra:"必要な仕様：コプラエキスペラー",
+    legend_charcoal:"必要な仕様：ココナッツ殻炭 / ブリケット",
+    legend_cocopeat:"必要な仕様：ココピート",
+    legend_coir:"必要な仕様：コイアファイバー",
+    lbl_fc:"固定炭素の最低値 (%)",
+    lbl_size:"塊 / ブリケットのサイズ",
+    lbl_ec:"EC の上限 (mS/cm)",
+    lbl_block:"ブロックのサイズ / 重量",
+    lbl_length:"繊維の長さ",
+    ph_fc:"例：75",
+    ph_size:"例：20-50 mm",
+    ph_ec:"例：0.5 未満",
+    ph_block:"例：5 kg ブロック",
+    ph_length:"例：10-20 cm",
     statement:"価格表はありません。<span class=\"accent\">すべての見積もりは、お客様の仕様に基づいて作成します。</span>",
     ship_h:"コンテナまたはバルク船",
     ship_intro:"貨物はコンテナまたはバルク船で輸送します。どちらの方法が適しているかは、数量と仕向地によって異なります。お問い合わせに仕向港と数量をご記入ください。適した方法でお見積もりします。",
@@ -1829,6 +2225,45 @@
     corn_uses:"버섯 재배에서는 배지 원료로 사용되며, 다공성 구조가 수분을 유지하고 균사체 성장을 돕습니다. 반추동물 사료의 섬유 공급원으로도 사용됩니다. 수분과 과립 크기에 따라 해당 로트가 귀사의 공정에 적합한지가 결정되므로, 견적 전에 두 항목 모두 귀사의 요구 사항에 맞춰 확인합니다.",
     corn_spec:"문의 시 <b>수분 한도</b>와 사용하시는 <b>과립 크기</b>를 기재해 주세요",
     corn_btn:"콘콥 견적 요청하기",
+    nav_coconut:"코코넛 부산물",
+    coco_h:"인도네시아산 코코넛 부산물 제품",
+    coco_intro:"코프라와 코코넛 껍질 가공에서는 다른 산업이 구매하는 재료가 남습니다. 이 제품들도 팜 제품과 마찬가지로 귀사의 사양에 맞춰 견적을 냅니다. 필요한 수치를 보내 주시면 가격을 정하기 전에 공급 가능 여부를 확인합니다.",
+    copra_code:"HS 2306.50, 사료 원료",
+    copra_def:"코프라 익스펠러(인도네시아어 bungkil kopra)는 건조 코코넛 과육(코프라)에서 코코넛 오일을 압착한 뒤 남는 고형 잔류물입니다.",
+    copra_uses:"사료 공장은 이를 반추동물과 가금 사료에 에너지와 단백질 공급원으로 사용합니다. 지방과 단백질 함량은 로트마다 다르므로 구매자는 필요한 최소값을 명시합니다.",
+    copra_spec:"문의 시 <b>지방 %</b>, <b>단백질 %</b>, <b>수분 한도</b>를 기재해 주세요",
+    copra_btn:"코프라 익스펠러 견적 요청하기",
+    char_code:"HS 4402.20, 코코넛 껍질 숯",
+    char_def:"코코넛 껍질 숯은 코코넛 껍질을 탄화하여 만듭니다. 단단하고 밀도가 높은 숯입니다.",
+    char_uses:"구매자는 이를 연료로, 그리고 활성탄과 브리켓의 원료로 사용합니다. 고정탄소, 수분, 회분, 조각 크기가 로트가 귀사 공정에 맞는지를 결정합니다.",
+    char_spec:"문의 시 <b>고정탄소 %</b>, <b>수분 %</b>, <b>회분 %</b>, <b>크기</b>를 기재해 주세요",
+    char_btn:"코코넛 껍질 숯 견적 요청하기",
+    peat_code:"재배 배지, 코코피트",
+    peat_def:"코코피트는 코코넛 껍질의 속질로, 가공되어 보통 운송용 블록으로 압축됩니다.",
+    peat_uses:"재배자는 이를 재배 배지와 토양 개량제로 사용합니다. 뿌리 주변에 물과 공기를 유지합니다. 전기전도도(EC), 수분, 블록 크기가 구매자가 보통 명시하는 수치입니다.",
+    peat_spec:"문의 시 <b>EC</b>, <b>수분 한도</b>, <b>블록 크기</b>를 기재해 주세요",
+    peat_btn:"코코피트 견적 요청하기",
+    coir_code:"천연 섬유, 코코넛 껍질 섬유",
+    coir_def:"코이어 섬유는 코코넛 껍질에서 얻은 거친 섬유입니다.",
+    coir_uses:"로프, 매트, 브러시, 침식 방지 제품, 재배 배지 혼합재에 사용됩니다. 섬유 길이와 수분은 견적 전에 귀사 요구 사항에 맞춰 확인합니다.",
+    coir_spec:"문의 시 <b>섬유 길이</b>와 <b>수분 한도</b>를 기재해 주세요",
+    coir_btn:"코이어 섬유 견적 요청하기",
+    coco_request:"<b>요청 시 공급:</b> 코코넛 껍질 브리켓과 활성탄. 사양, 물량, 도착항을 알려 주시면 견적 전에 공급 가능 여부를 확인합니다.",
+    coco_dg:"숯과 브리켓은 선사와 현행 IMDG 규정이 요구하는 경우 위험물로 운송됩니다(UN 1361, 4.2등급). 견적 전에 귀사 도착지에 대해 포장, 서류, 선사 인수 여부를 확인합니다. 이 제품들을 비위험물로 공급하지 않습니다.",
+    legend_copra:"요청 사양: 코프라 익스펠러",
+    legend_charcoal:"요청 사양: 코코넛 껍질 숯 / 브리켓",
+    legend_cocopeat:"요청 사양: 코코피트",
+    legend_coir:"요청 사양: 코이어 섬유",
+    lbl_fc:"최소 고정탄소 (%)",
+    lbl_size:"조각 / 브리켓 크기",
+    lbl_ec:"최대 EC (mS/cm)",
+    lbl_block:"블록 크기 / 무게",
+    lbl_length:"섬유 길이",
+    ph_fc:"예: 75",
+    ph_size:"예: 20-50 mm",
+    ph_ec:"예: 0.5 미만",
+    ph_block:"예: 5 kg 블록",
+    ph_length:"예: 10-20 cm",
     statement:"가격표는 없습니다. <span class=\"accent\">모든 견적은 귀사의 사양을 기준으로 작성됩니다.</span>",
     ship_h:"컨테이너 또는 벌크선",
     ship_intro:"화물은 컨테이너 또는 벌크선으로 운송합니다. 어떤 방식이 적합한지는 물량과 목적지에 따라 다릅니다. 문의에 도착항과 물량을 기재해 주세요. 적합한 방식으로 견적하겠습니다.",

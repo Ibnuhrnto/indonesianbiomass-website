@@ -940,6 +940,57 @@
     .product figure img,.btn,.wa-float,nav.mainnav a::after,.director-icon{transition:none}
     [data-aos].aos-init{opacity:1 !important;transform:none !important;transition:none !important}
   }
+
+  /* Header overflow fix: eight nav items no longer fit below desktop
+     width, so the hamburger layout now covers phones and tablets.
+     Row 1 is logo, language and hamburger. Row 2 is the inquiry CTA.
+     Nothing overlaps at 320, 360, 390 or 430px in any language. */
+  @media (max-width:1180px){
+    nav.mainnav{display:none !important}
+    .topbar-in{
+      flex-wrap:wrap;align-items:center;
+      column-gap:10px;row-gap:10px;
+      min-height:0;padding-top:10px;padding-bottom:10px;
+      padding-left:16px;padding-right:16px;
+    }
+    .brand{
+      order:1;gap:10px;min-width:0;margin-right:0;
+      flex:1 1 auto;max-width:calc(100% - 118px);
+    }
+    .brand picture{flex:none}
+    .brand img{width:36px;height:36px}
+    .brand>span{min-width:0;flex:1 1 auto}
+    .brand b{
+      font-size:13.5px;line-height:1.25;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+      overflow:hidden;overflow-wrap:break-word;word-break:normal;
+    }
+    .brand small{display:none}
+    .lang-menu{order:2;margin-left:auto;flex:none}
+    .lang-current{padding:6px 9px;min-height:34px;font-size:12.5px;gap:5px}
+    .lang-current .code-label{display:none}
+    .lang-dropdown{right:0;left:auto;max-width:calc(100vw - 32px)}
+    .nav-toggle{
+      order:3;display:inline-flex;align-items:center;justify-content:center;flex:none;
+      width:42px;height:42px;min-height:42px;padding:0;cursor:pointer;
+      background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+    }
+    .topbar .btn{
+      order:4;margin-left:auto;flex:0 1 auto;min-width:0;
+      white-space:nowrap;text-align:center;
+      padding:0 16px;min-height:42px;font-size:14px;line-height:1.2;
+    }
+  }
+  @media (min-width:1181px){
+    .mobile-nav{display:none !important}
+    .nav-toggle{display:none !important}
+  }
+  @media (max-width:400px){
+    .brand b{font-size:12.5px}
+    .brand img{width:32px;height:32px}
+    .brand{max-width:calc(100% - 112px)}
+    .topbar .btn{font-size:13.5px;padding:0 14px}
+  }
 </style>
 </head>
 <body>
